@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![Role](https://img.shields.io/badge/Full%20Stack%20%26%20Agentic%20AI%20Engineer-Shaikh%20Anis-2563eb?style=for-the-badge&logoColor=white)
+![Role](https://img.shields.io/badge/TCS%20System%20Engineer%20(Junior%20FDE)%20%7C%20CCDV%20Certified-Shaikh%20Anis-2563eb?style=for-the-badge&logoColor=white)
 
 [![GitHub](https://img.shields.io/badge/GitHub-Shaikhanis7-181717?style=for-the-badge&logo=github)](https://github.com/Shaikhanis7)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/shaikh-anis-s/)
@@ -15,7 +15,7 @@
 
 ## Overview
 
-Personal developer portfolio for **Shaikh Anis** — Full Stack & Agentic AI Engineer based in Coimbatore, India. Engineered with **React 18**, **Vite**, **Three.js**, and **Framer Motion** around an obsidian telemetry aesthetic with high-contrast typography, cursor-tracked spotlight cards, a viewport-locked WebGL neural constellation, and a `Ctrl+K` / `⌘K` Command Palette.
+Personal developer portfolio for **Shaikh Anis** — **TCS System Engineer (Junior FDE)**, **CCDV Certified**, and Full Stack & Agentic AI Engineer based in **Chennai, India**. Engineered with **React 18**, **Vite**, **Three.js**, and **Framer Motion** around an obsidian telemetry aesthetic with high-contrast typography, cursor-tracked spotlight cards, a viewport-locked WebGL neural constellation, and a `Ctrl+K` / `⌘K` Command Palette.
 
 ---
 
@@ -116,4 +116,5 @@ npm run preview
 - **Email**: [shaikhaniscoder07@gmail.com](mailto:shaikhaniscoder07@gmail.com)
 - **Phone**: +91 7548899769
 - **LinkedIn**: [linkedin.com/in/shaikh-anis-s](https://www.linkedin.com/in/shaikh-anis-s/)
-- **Location**: Coimbatore, India (Open to full-time, freelance & remote roles)
+- **Location**: Chennai, India
+- **Current Role**: System Engineer (Junior FDE), Tata Consultancy Services (TCS) · CCDV Certified

@@ -22,19 +22,32 @@ export default function Experience() {
         </div>
 
         {/* Work Experience */}
-        {EXPERIENCE.map((item) => (
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        {EXPERIENCE.map((item, idx) => (
           <motion.div
             key={item.company}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.5, delay: idx * 0.08 }}
           >
-            <SpotlightCard accent="rgba(59, 130, 246, 0.16)">
+            <SpotlightCard accent={item.current ? "rgba(52, 211, 153, 0.16)" : "rgba(59, 130, 246, 0.16)"}>
               <div className="exp-card-body">
                 <div className="exp-header">
                   <div className="exp-company-wrap">
-                    <div className="exp-monogram">{item.monogram}</div>
+                    <div
+                      className="exp-monogram"
+                      style={
+                        item.current
+                          ? {
+                              background: "linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(34, 211, 238, 0.16))",
+                              borderColor: "rgba(52, 211, 153, 0.4)",
+                            }
+                          : undefined
+                      }
+                    >
+                      {item.monogram}
+                    </div>
                     <div>
                       <h3 style={{ fontSize: "clamp(19px, 2.4vw, 23px)", fontWeight: 700, marginBottom: 4 }}>
                         {item.role}
@@ -64,9 +77,9 @@ export default function Experience() {
                         fontFamily: "var(--font-mono)",
                         fontSize: 11,
                         fontWeight: 600,
-                        color: "#60a5fa",
-                        background: "rgba(59, 130, 246, 0.14)",
-                        border: "1px solid rgba(59, 130, 246, 0.32)",
+                        color: item.current ? "#34d399" : "#60a5fa",
+                        background: item.current ? "rgba(16, 185, 129, 0.12)" : "rgba(59, 130, 246, 0.14)",
+                        border: `1px solid ${item.current ? "rgba(52, 211, 153, 0.35)" : "rgba(59, 130, 246, 0.32)"}`,
                         padding: "5px 12px",
                         borderRadius: 999,
                       }}
@@ -124,6 +137,7 @@ export default function Experience() {
             </SpotlightCard>
           </motion.div>
         ))}
+        </div>
 
         {/* Education */}
         <div className="edu-grid">

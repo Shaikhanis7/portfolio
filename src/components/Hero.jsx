@@ -116,8 +116,8 @@ export default function Hero({ onCopy }) {
                 {PROFILE.degreeShort}
               </span>
               <span className="hero-meta-item">
-                <Award size={14} color="#64748b" />
-                NPTEL Student Topper
+                <Award size={14} color="#34d399" />
+                CCDV Certified · NPTEL Topper
               </span>
             </div>
 
@@ -230,7 +230,7 @@ export default function Hero({ onCopy }) {
                               Shaikh Anis
                             </div>
                             <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "#64748b" }}>
-                              ex-Genworx.ai · Full Stack & Agentic AI
+                              TCS · System Engineer (Junior FDE)
                             </div>
                           </div>
                         </div>
@@ -245,25 +245,25 @@ export default function Hero({ onCopy }) {
                             borderRadius: 999,
                           }}
                         >
-                          ACTIVE
+                          CCDV
                         </span>
                       </div>
 
                       <div className="telemetry-kv">
-                        <span className="telemetry-k">focus</span>
+                        <span className="telemetry-k">current_role</span>
                         <span className="telemetry-v">
-                          <strong>Agentic Workflows</strong>, RAG & Full-Stack Apps
+                          <strong>System Engineer (Junior FDE)</strong> · TCS
                         </span>
+                        <span className="telemetry-k">certified</span>
+                        <span className="telemetry-v">CCDV Certified · NPTEL Student Topper</span>
                         <span className="telemetry-k">core_stack</span>
-                        <span className="telemetry-v">React · FastAPI · LangGraph · PostgreSQL</span>
-                        <span className="telemetry-k">experience</span>
+                        <span className="telemetry-v">React · FastAPI · LangGraph · Spring Boot</span>
+                        <span className="telemetry-k">prior_exp</span>
                         <span className="telemetry-v">Genworx.ai (Aug 2025 – Feb 2026)</span>
                         <span className="telemetry-k">education</span>
                         <span className="telemetry-v">B.E. CSE · SKCT · 8.6 CGPA</span>
-                        <span className="telemetry-k">ml_artifact</span>
-                        <span className="telemetry-v">Whisper Medium Hindi (WER ↓ 47.1%)</span>
                         <span className="telemetry-k">location</span>
-                        <span className="telemetry-v">Coimbatore, India · Remote Ready</span>
+                        <span className="telemetry-v">Chennai, India · IST (UTC+5:30)</span>
                       </div>
 
                       <div

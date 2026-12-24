@@ -1,18 +1,18 @@
 export const PROFILE = {
   name: "Shaikh Anis",
   initials: "SA",
-  headline: "Full Stack & Agentic AI Engineer",
+  headline: "System Engineer (Junior FDE) @ TCS",
   roles: [
-    "Full Stack Engineer",
-    "Agentic AI Architect",
-    "RAG & LLM Systems Builder",
-    "Speech & NLP Fine-Tuning",
+    "System Engineer (Junior FDE) @ TCS",
+    "Full Stack & Agentic AI Engineer",
+    "RAG & LLM Systems Architect",
+    "CCDV Certified Developer",
   ],
-  bio: "I engineer production web platforms and autonomous AI systems — combining clean full-stack architecture with LangGraph multi-agent orchestration, hybrid RAG pipelines, and fine-tuned speech models.",
-  location: "Coimbatore, India",
+  bio: "TCS System Engineer (Junior FDE) and CCDV Certified developer based in Chennai. I engineer production web platforms and autonomous AI systems — combining clean full-stack architecture with LangGraph multi-agent orchestration, hybrid RAG pipelines, and fine-tuned speech models.",
+  location: "Chennai, India",
   timezone: "IST (UTC+5:30)",
   degreeShort: "B.E. CSE · SKCT · 2026",
-  availability: "Open to Full-Time, Freelance & Remote Roles",
+  availability: "TCS System Engineer (Junior FDE) · CCDV Certified",
   email: "shaikhaniscoder07@gmail.com",
   phone: "+91 7548899769",
   phoneHref: "tel:+917548899769",
@@ -193,9 +193,25 @@ export const PROJECTS = [
 
 export const EXPERIENCE = [
   {
+    role: "System Engineer (Junior FDE)",
+    company: "Tata Consultancy Services (TCS)",
+    type: "Full-Time",
+    current: true,
+    location: "Chennai, India",
+    period: "Present",
+    monogram: "TCS",
+    bullets: [
+      "Engineering enterprise-grade full-stack applications and AI-enabled software solutions as a Junior Forward Deployed Engineer (FDE) in Chennai.",
+      "Delivering modular frontend and backend services with strong focus on system reliability, security, and maintainable production code.",
+      "Applying CCDV-certified engineering practices alongside modern cloud, containerization, and agentic AI architecture patterns.",
+    ],
+    stack: ["Java", "Python", "React", "FastAPI", "Spring Boot", "PostgreSQL", "Docker", "Agentic AI"],
+  },
+  {
     role: "Agentic AI Full Stack Developer Trainee",
     company: "Genworx.ai",
     type: "Internship",
+    current: false,
     location: "Chennai, India",
     period: "Aug 2025 – Feb 2026",
     monogram: "GW",
@@ -276,10 +292,11 @@ export const SKILL_GROUPS = [
 ];
 
 export const CERTIFICATIONS = [
+  { title: "CCDV Certified", issuer: "Verified Technical Certification", accent: "#34d399" },
   { title: "NPTEL Student Topper", issuer: "Sri Krishna College of Technology", accent: "#3b82f6" },
   { title: "Google Data Analytics", issuer: "Coursera Certified", accent: "#22d3ee" },
   { title: "Advanced React", issuer: "Coursera Certified", accent: "#a78bfa" },
-  { title: "Programming in Java", issuer: "NPTEL Certified", accent: "#34d399" },
+  { title: "Programming in Java", issuer: "NPTEL Certified", accent: "#38bdf8" },
   { title: "Whisper Medium Hindi STT", issuer: "Published on HuggingFace Hub", accent: "#fbbf24" },
 ];
 

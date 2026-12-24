@@ -65,7 +65,7 @@ export default function Contact({ onCopy }) {
               <span className="gradient-text">Exceptional</span>
             </h2>
             <p className="section-subtitle">
-              Open to full-time software engineering & AI roles, freelance architecture work, and technical collaborations. Based in Coimbatore, India — available remotely worldwide.
+              Open to technical collaborations, AI engineering discussions, and freelance architecture work. Based in Chennai, India — collaborating globally.
             </p>
 
             <div className="contact-channels">
