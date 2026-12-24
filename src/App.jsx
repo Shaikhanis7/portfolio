@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, ArrowUp } from "lucide-react";
 import NeuralCanvas from "./components/NeuralCanvas";
 import Navbar from "./components/Navbar";
 import CommandPalette from "./components/CommandPalette";
@@ -11,6 +11,19 @@ import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import { NAV_ITEMS } from "./data/portfolio";
+
+const MARQUEE_ITEMS = [
+  "TCS System Engineer (Junior FDE)",
+  "CCDF · Claude Certified Developer",
+  "LangGraph & Agentic AI",
+  "Hybrid RAG Pipelines",
+  "React & FastAPI",
+  "Spring Boot & PostgreSQL",
+  "Whisper Fine-Tuning · WER ↓ 47.1%",
+  "Docker & Kubernetes",
+  "500+ DSA Problems",
+  "Chennai, India",
+];
 
 function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
@@ -38,10 +51,26 @@ function ScrollProgressBar() {
   );
 }
 
+function CapabilityMarquee() {
+  return (
+    <div className="marquee-band" aria-hidden="true">
+      <div className="marquee-track">
+        {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+          <span key={`${item}-${idx}`} className="marquee-item">
+            <span className="marquee-sep" />
+            {item}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const [activeSection, setActiveSection] = useState("home");
   const [cmdOpen, setCmdOpen] = useState(false);
   const [toast, setToast] = useState(null);
+  const [showTopBtn, setShowTopBtn] = useState(false);
 
   const handleCopy = useCallback((text, message) => {
     if (navigator.clipboard?.writeText) {
@@ -55,6 +84,12 @@ export default function App() {
     const timer = setTimeout(() => setToast(null), 2400);
     return () => clearTimeout(timer);
   }, [toast]);
+
+  useEffect(() => {
+    const onScroll = () => setShowTopBtn(window.scrollY > 520);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Keyboard shortcut: Ctrl+K / Cmd+K
   useEffect(() => {
@@ -94,6 +129,7 @@ export default function App() {
     <>
       <ScrollProgressBar />
       <div className="ambient-grid" aria-hidden="true" />
+      <div className="noise-overlay" aria-hidden="true" />
       <NeuralCanvas />
 
       <div className="app-shell">
@@ -103,6 +139,7 @@ export default function App() {
         />
         <main>
           <Hero onCopy={handleCopy} />
+          <CapabilityMarquee />
           <Projects />
           <Experience />
           <Skills />
@@ -118,13 +155,30 @@ export default function App() {
       />
 
       <AnimatePresence>
+        {showTopBtn && (
+          <motion.button
+            type="button"
+            className="floating-top-btn"
+            aria-label="Scroll to top"
+            initial={{ opacity: 0, y: 12, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.9 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
+            <ArrowUp size={17} />
+          </motion.button>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
         {toast && (
           <motion.div
             className="toast-banner"
             role="status"
-            initial={{ opacity: 0, y: 16, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.96 }}
+            initial={{ opacity: 0, y: 16, x: "-50%", scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, x: "-50%", scale: 1 }}
+            exit={{ opacity: 0, y: 12, x: "-50%", scale: 0.96 }}
             transition={{ duration: 0.2 }}
           >
             <CheckCircle2 size={15} color="#34d399" />

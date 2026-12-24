@@ -96,8 +96,7 @@ export default function Contact({ onCopy }) {
                       fontWeight: 500,
                       color: "#f8fafc",
                       display: "block",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
+                      overflowWrap: "anywhere",
                     }}
                   >
                     {PROFILE.email}
@@ -284,7 +283,7 @@ export default function Contact({ onCopy }) {
                   >
                     Connect Across Platforms
                   </div>
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))", gap: 8 }}>
+                  <div className="contact-socials-grid">
                     {SOCIAL_LINKS.map((item) => {
                       const Icon = ICON_MAP[item.id];
                       return (
@@ -294,13 +293,29 @@ export default function Contact({ onCopy }) {
                           target="_blank"
                           rel="noreferrer"
                           className="social-chip"
-                          style={{ justifyContent: "space-between", padding: "9px 12px" }}
+                          style={{ justifyContent: "space-between", padding: "10px 12px" }}
                         >
-                          <span style={{ display: "inline-flex", alignItems: "center", gap: 7 }}>
-                            <Icon size={13} color={item.accent} />
-                            {item.label}
+                          <span style={{ display: "inline-flex", alignItems: "center", gap: 8, minWidth: 0 }}>
+                            <Icon size={14} color={item.accent} style={{ flexShrink: 0 }} />
+                            <span style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
+                              <span style={{ color: "#f8fafc", fontWeight: 600, fontSize: 12.5, lineHeight: 1.2 }}>
+                                {item.label}
+                              </span>
+                              <span
+                                style={{
+                                  fontFamily: "var(--font-mono)",
+                                  fontSize: 10.5,
+                                  color: "#64748b",
+                                  overflow: "hidden",
+                                  textOverflow: "ellipsis",
+                                  whiteSpace: "nowrap",
+                                }}
+                              >
+                                {item.handle}
+                              </span>
+                            </span>
                           </span>
-                          <ArrowUpRight size={12} color="#64748b" />
+                          <ArrowUpRight size={13} color="#64748b" style={{ flexShrink: 0 }} />
                         </a>
                       );
                     })}

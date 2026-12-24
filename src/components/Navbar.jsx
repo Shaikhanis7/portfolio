@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Command, Menu, X, ArrowUpRight } from "lucide-react";
+import { Command, Menu, X, ArrowUpRight, Search, ChevronRight } from "lucide-react";
 import { NAV_ITEMS, PROFILE } from "../data/portfolio";
 
 export default function Navbar({ activeSection, onOpenCommand }) {
@@ -13,11 +13,20 @@ export default function Navbar({ activeSection, onOpenCommand }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
   const scrollTo = (id) => {
     setMobileOpen(false);
     const el = document.getElementById(id);
     if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY - 84;
+    const top = el.getBoundingClientRect().top + window.scrollY - 82;
     window.scrollTo({ top, behavior: "smooth" });
   };
 
@@ -76,15 +85,29 @@ export default function Navbar({ activeSection, onOpenCommand }) {
           </a>
         </div>
 
-        <button
-          type="button"
-          className="mobile-menu-btn"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label="Toggle navigation menu"
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? <X size={18} /> : <Menu size={18} />}
-        </button>
+        <div className="mobile-controls">
+          <button
+            type="button"
+            className="mobile-icon-btn"
+            onClick={() => {
+              setMobileOpen(false);
+              onOpenCommand();
+            }}
+            aria-label="Open quick jump command menu"
+          >
+            <Search size={17} />
+          </button>
+
+          <button
+            type="button"
+            className="mobile-icon-btn"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
       </nav>
 
       <AnimatePresence>
@@ -97,33 +120,51 @@ export default function Navbar({ activeSection, onOpenCommand }) {
             transition={{ duration: 0.2 }}
           >
             <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-              {NAV_ITEMS.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollTo(item.id)}
-                  style={{
-                    textAlign: "left",
-                    padding: "12px 14px",
-                    borderRadius: 10,
-                    background:
-                      activeSection === item.id ? "rgba(59, 130, 246, 0.14)" : "transparent",
-                    border: "none",
-                    color: activeSection === item.id ? "#f8fafc" : "#94a3b8",
-                    fontWeight: activeSection === item.id ? 600 : 500,
-                    fontSize: 14,
-                    cursor: "pointer",
-                  }}
-                >
-                  {item.label}
-                </button>
-              ))}
+              {NAV_ITEMS.map((item, idx) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => scrollTo(item.id)}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      textAlign: "left",
+                      padding: "13px 14px",
+                      borderRadius: 12,
+                      background: isActive ? "rgba(59, 130, 246, 0.14)" : "transparent",
+                      border: `1px solid ${isActive ? "rgba(59, 130, 246, 0.32)" : "transparent"}`,
+                      color: isActive ? "#f8fafc" : "#94a3b8",
+                      fontWeight: isActive ? 600 : 500,
+                      fontSize: 15,
+                      cursor: "pointer",
+                    }}
+                  >
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 12 }}>
+                      <span
+                        style={{
+                          fontFamily: "var(--font-mono)",
+                          fontSize: 11,
+                          color: isActive ? "#22d3ee" : "#64748b",
+                        }}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <span>{item.label}</span>
+                    </span>
+                    <ChevronRight size={15} color={isActive ? "#60a5fa" : "#475569"} />
+                  </button>
+                );
+              })}
+
               <div
                 style={{
                   display: "grid",
                   gridTemplateColumns: "1fr 1fr",
                   gap: 8,
-                  marginTop: 8,
-                  paddingTop: 10,
+                  marginTop: 10,
+                  paddingTop: 12,
                   borderTop: "1px solid rgba(255,255,255,0.08)",
                 }}
               >
@@ -136,7 +177,7 @@ export default function Navbar({ activeSection, onOpenCommand }) {
                     onOpenCommand();
                   }}
                 >
-                  <Command size={14} /> Command
+                  <Command size={14} /> Quick Jump
                 </button>
                 <a
                   href={`mailto:${PROFILE.email}`}

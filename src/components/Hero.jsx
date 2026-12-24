@@ -122,14 +122,18 @@ export default function Hero({ onCopy }) {
             </div>
 
             <div className="hero-cta-row">
-              <button type="button" onClick={() => scrollToSection("projects")} className="btn btn-primary">
+              <button
+                type="button"
+                onClick={() => scrollToSection("projects")}
+                className="btn btn-primary hero-cta-primary"
+              >
                 Explore Work
                 <ArrowRight size={15} />
               </button>
 
               <button type="button" onClick={handleCopyEmail} className="btn btn-secondary">
                 {copiedEmail ? <Check size={15} color="#34d399" /> : <Copy size={15} />}
-                {copiedEmail ? "Email Copied" : "Copy Email"}
+                {copiedEmail ? "Copied" : "Copy Email"}
               </button>
 
               <button
@@ -167,7 +171,7 @@ export default function Hero({ onCopy }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
           >
-            <SpotlightCard className="console-card" accent="rgba(34, 211, 238, 0.14)">
+            <SpotlightCard className="console-card luminous" accent="rgba(34, 211, 238, 0.14)">
               <div className="console-header">
                 <div className="console-dots" aria-hidden="true">
                   <span />
@@ -304,7 +308,7 @@ export default function Hero({ onCopy }) {
                         </span>
                       </div>
 
-                      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
+                      <div className="console-pipeline-grid">
                         {PIPELINE_STAGES.map((stage, idx) => {
                           const isCurrent = activeStage === idx;
                           return (

@@ -80,6 +80,7 @@ export default function Projects() {
                 className={spanFull ? "project-featured" : ""}
               >
                 <SpotlightCard
+                  className={isFeaturedWide ? "luminous" : ""}
                   accent={`${project.accent}26`}
                   style={{ height: "100%" }}
                 >
@@ -233,6 +234,8 @@ export default function Projects() {
                                   style={{
                                     display: "flex",
                                     justifyContent: "space-between",
+                                    flexWrap: "wrap",
+                                    gap: "4px 10px",
                                     fontFamily: "var(--font-mono)",
                                     fontSize: 11.5,
                                     marginBottom: 6,

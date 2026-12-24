@@ -1,11 +1,6 @@
-import { ArrowUp } from "lucide-react";
 import { PROFILE } from "../data/portfolio";
 
 export default function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
     <footer className="footer-wrap">
       <div className="container footer-inner">
@@ -21,20 +16,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "#64748b" }}>
-            © {new Date().getFullYear()} {PROFILE.name} · React & Three.js
-          </span>
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="btn btn-secondary"
-            style={{ padding: "7px 12px", fontSize: 12 }}
-          >
-            <ArrowUp size={13} />
-            Top
-          </button>
-        </div>
+        <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "#64748b" }}>
+          © {new Date().getFullYear()} {PROFILE.name} · React & Three.js
+        </span>
       </div>
     </footer>
   );
