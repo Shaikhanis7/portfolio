@@ -1,0 +1,155 @@
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Command, Menu, X, ArrowUpRight } from "lucide-react";
+import { NAV_ITEMS, PROFILE } from "../data/portfolio";
+
+export default function Navbar({ activeSection, onOpenCommand }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 28);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const scrollTo = (id) => {
+    setMobileOpen(false);
+    const el = document.getElementById(id);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - 84;
+    window.scrollTo({ top, behavior: "smooth" });
+  };
+
+  return (
+    <header className="navbar-wrap">
+      <nav className={`navbar-inner ${scrolled ? "scrolled" : ""}`} aria-label="Primary">
+        <button className="brand-btn" onClick={() => scrollTo("home")}>
+          <span className="brand-mark">{PROFILE.initials}</span>
+          <span>
+            <span className="brand-name" style={{ display: "block" }}>
+              {PROFILE.name}
+            </span>
+            <span className="brand-sub" style={{ display: "block" }}>
+              Full Stack · AI
+            </span>
+          </span>
+        </button>
+
+        <div className="nav-links" role="navigation">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => scrollTo(item.id)}
+                className={`nav-item-btn ${isActive ? "active" : ""}`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="nav-active-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  />
+                )}
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="nav-actions">
+          <button
+            type="button"
+            className="cmd-trigger"
+            onClick={onOpenCommand}
+            aria-label="Open command palette"
+          >
+            <Command size={13} />
+            <span className="cmd-trigger-label">Quick Jump</span>
+            <span className="kbd-badge">Ctrl K</span>
+          </button>
+
+          <a href={`mailto:${PROFILE.email}`} className="btn btn-primary nav-cta-sm">
+            Hire Me
+            <ArrowUpRight size={14} />
+          </a>
+        </div>
+
+        <button
+          type="button"
+          className="mobile-menu-btn"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={mobileOpen}
+        >
+          {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+        </button>
+      </nav>
+
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            className="mobile-drawer"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.2 }}
+          >
+            <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+              {NAV_ITEMS.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => scrollTo(item.id)}
+                  style={{
+                    textAlign: "left",
+                    padding: "12px 14px",
+                    borderRadius: 10,
+                    background:
+                      activeSection === item.id ? "rgba(59, 130, 246, 0.14)" : "transparent",
+                    border: "none",
+                    color: activeSection === item.id ? "#f8fafc" : "#94a3b8",
+                    fontWeight: activeSection === item.id ? 600 : 500,
+                    fontSize: 14,
+                    cursor: "pointer",
+                  }}
+                >
+                  {item.label}
+                </button>
+              ))}
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "1fr 1fr",
+                  gap: 8,
+                  marginTop: 8,
+                  paddingTop: 10,
+                  borderTop: "1px solid rgba(255,255,255,0.08)",
+                }}
+              >
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  style={{ padding: "10px 12px", fontSize: 13 }}
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onOpenCommand();
+                  }}
+                >
+                  <Command size={14} /> Command
+                </button>
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="btn btn-primary"
+                  style={{ padding: "10px 12px", fontSize: 13 }}
+                >
+                  Hire Me <ArrowUpRight size={14} />
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}

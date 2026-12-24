@@ -1,0 +1,292 @@
+export const PROFILE = {
+  name: "Shaikh Anis",
+  initials: "SA",
+  headline: "Full Stack & Agentic AI Engineer",
+  roles: [
+    "Full Stack Engineer",
+    "Agentic AI Architect",
+    "RAG & LLM Systems Builder",
+    "Speech & NLP Fine-Tuning",
+  ],
+  bio: "I engineer production web platforms and autonomous AI systems — combining clean full-stack architecture with LangGraph multi-agent orchestration, hybrid RAG pipelines, and fine-tuned speech models.",
+  location: "Coimbatore, India",
+  timezone: "IST (UTC+5:30)",
+  degreeShort: "B.E. CSE · SKCT · 2026",
+  availability: "Open to Full-Time, Freelance & Remote Roles",
+  email: "shaikhaniscoder07@gmail.com",
+  phone: "+91 7548899769",
+  phoneHref: "tel:+917548899769",
+  github: "https://github.com/Shaikhanis7",
+  linkedin: "https://www.linkedin.com/in/shaikh-anis-s/",
+  leetcode: "https://leetcode.com/u/Shaikh_the_coder/",
+  gfg: "https://www.geeksforgeeks.org/profile/shaikhanibqym?tab=activity",
+  huggingface: "https://huggingface.co/ShaikhAnis007",
+};
+
+export const METRICS = [
+  { value: "500+", label: "DSA Problems Solved", detail: "LeetCode & GeeksforGeeks" },
+  { value: "47.1%", label: "WER Reduction", detail: "Whisper Medium Hindi STT" },
+  { value: "8.6", label: "B.E. CSE CGPA", detail: "SKCT · Class of 2026" },
+  { value: "3+", label: "Production AI Apps", detail: "Shipped at Genworx.ai & solo" },
+];
+
+export const SOCIAL_LINKS = [
+  {
+    id: "github",
+    label: "GitHub",
+    handle: "@Shaikhanis7",
+    href: "https://github.com/Shaikhanis7",
+    accent: "#f8fafc",
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    handle: "shaikh-anis-s",
+    href: "https://www.linkedin.com/in/shaikh-anis-s/",
+    accent: "#38bdf8",
+  },
+  {
+    id: "huggingface",
+    label: "HuggingFace",
+    handle: "ShaikhAnis007",
+    href: "https://huggingface.co/ShaikhAnis007",
+    accent: "#fbbf24",
+  },
+  {
+    id: "leetcode",
+    label: "LeetCode",
+    handle: "Shaikh_the_coder",
+    href: "https://leetcode.com/u/Shaikh_the_coder/",
+    accent: "#fb923c",
+  },
+  {
+    id: "gfg",
+    label: "GeeksforGeeks",
+    handle: "shaikhanibqym",
+    href: "https://www.geeksforgeeks.org/profile/shaikhanibqym?tab=activity",
+    accent: "#34d399",
+  },
+];
+
+export const PROJECTS = [
+  {
+    id: "intellihire",
+    title: "IntelliHire",
+    subtitle: "Agentic AI Recruitment Platform",
+    category: "Agentic AI",
+    badge: "Flagship System",
+    featured: true,
+    accent: "#3b82f6",
+    summary:
+      "End-to-end autonomous talent sourcing engine powered by a 6-pass agentic pipeline. Searches candidates across sources, runs hybrid vector + LLM scoring, and synthesizes ranked, recruiter-ready shortlists.",
+    highlights: [
+      "6-pass autonomous sourcing & evaluation pipeline",
+      "Hybrid Gemini vector embeddings + Groq LLM re-ranking",
+      "Distributed async execution with Celery, Redis & PostgreSQL on AWS",
+    ],
+    pipeline: ["Query Parse", "Source Crawl", "Embed", "Vector Match", "LLM Score", "Ranked Brief"],
+    stack: [
+      "React",
+      "FastAPI",
+      "PostgreSQL",
+      "Celery",
+      "Redis",
+      "AWS",
+      "Groq LLM",
+      "Gemini Embeddings",
+    ],
+    links: [
+      { label: "Source Code", href: "https://github.com/Shaikhanis7/IntelliHire", primary: true },
+    ],
+  },
+  {
+    id: "mindfulai",
+    title: "MindfulAI",
+    subtitle: "Agentic RAG Mental Health Assistant",
+    category: "Agentic AI",
+    badge: "Multi-Agent RAG",
+    featured: false,
+    accent: "#22d3ee",
+    summary:
+      "Full-stack AI mental wellness platform combining LangGraph agentic RAG chat, real-time crisis detection & emergency alerts, DeepFace facial emotion analysis, 12-language IndicTrans2 translation, voice I/O, and longitudinal mood tracking.",
+    highlights: [
+      "Stateful LangGraph workflows with ChromaDB semantic memory",
+      "Real-time crisis detection with automated emergency alerts",
+      "Multimodal input: DeepFace emotion detection + 12-language voice/text",
+    ],
+    stack: [
+      "LangGraph",
+      "LangChain",
+      "FastAPI",
+      "React",
+      "ChromaDB",
+      "Groq LLM",
+      "IndicTrans2",
+      "DeepFace",
+    ],
+    links: [
+      { label: "Source Code", href: "https://github.com/Shaikhanis7/final_sem_project", primary: true },
+    ],
+  },
+  {
+    id: "hindi-stt",
+    title: "Hindi STT — Whisper Medium",
+    subtitle: "Domain Fine-Tuned Speech Recognition",
+    category: "ML / NLP",
+    badge: "WER ↓ 47.1%",
+    featured: false,
+    accent: "#a78bfa",
+    summary:
+      "Fine-tuned OpenAI Whisper Medium on the AI4Bharat Kathbath Hindi speech corpus using Seq2SeqTrainer. Cut Word Error Rate nearly in half (0.41 → 0.22) and reduced Character Error Rate by 69.4%. Weights published publicly on HuggingFace Hub.",
+    highlights: [
+      "47.1% WER reduction (0.41 baseline → 0.22 fine-tuned)",
+      "69.4% CER reduction on held-out Hindi evaluation split",
+      "Open-weights checkpoint published on HuggingFace Hub",
+    ],
+    benchmarks: [
+      { label: "Word Error Rate (WER)", before: "0.41", after: "0.22", delta: "-47.1%", pct: 53 },
+      { label: "Character Error Rate (CER)", before: "Baseline", after: "Fine-tuned", delta: "-69.4%", pct: 31 },
+    ],
+    stack: [
+      "Python",
+      "Whisper Medium",
+      "PyTorch",
+      "HuggingFace",
+      "Seq2SeqTrainer",
+      "Kathbath",
+      "Transformers",
+    ],
+    links: [
+      {
+        label: "HuggingFace Model",
+        href: "https://huggingface.co/ShaikhAnis007/whisper-medium-hindi",
+        primary: true,
+      },
+      {
+        label: "Training Notebook",
+        href: "https://colab.research.google.com/drive/1fHOK2ymEmDiWI4_XShxcZKnP3OjySqLg?usp=sharing",
+        primary: false,
+      },
+    ],
+  },
+  {
+    id: "freelancer-app",
+    title: "Freelancer Web Platform",
+    subtitle: "Enterprise Full Stack Marketplace",
+    category: "Full Stack",
+    badge: "Spring Boot + React",
+    featured: false,
+    accent: "#34d399",
+    summary:
+      "Secure full-stack freelance marketplace featuring stateless JWT authentication, role-based access control (RBAC) via Spring Security, modular REST APIs, and relational persistence backed by JPA/Hibernate and MySQL.",
+    highlights: [
+      "Stateless JWT authentication & granular RBAC with Spring Security",
+      "Clean layered REST architecture with Spring Boot & JPA/Hibernate",
+      "Responsive React client engineered for fast state transitions",
+    ],
+    stack: ["React", "Spring Boot", "MySQL", "JWT", "Spring Security", "JPA / Hibernate"],
+    links: [
+      { label: "View on GitHub", href: "https://github.com/Shaikhanis7", primary: true },
+    ],
+  },
+];
+
+export const EXPERIENCE = [
+  {
+    role: "Agentic AI Full Stack Developer Trainee",
+    company: "Genworx.ai",
+    type: "Internship",
+    location: "Chennai, India",
+    period: "Aug 2025 – Feb 2026",
+    monogram: "GW",
+    bullets: [
+      "Developed 3+ full-stack applications using React, Angular, and FastAPI, elevating modular architecture, component reusability, and delivery velocity.",
+      "Designed and implemented Agentic AI workflows with LangChain and LangGraph enabling dynamic decision-making, tool orchestration, and adaptive execution.",
+      "Built production RAG pipelines integrating PostgreSQL and vector databases for semantic search, contextual retrieval, and higher recommendation relevance.",
+      "Containerized services with Docker and explored Kubernetes orchestration concepts including deployments, services, and horizontal scaling strategies.",
+    ],
+    stack: ["React", "Angular", "FastAPI", "LangChain", "LangGraph", "RAG", "Docker", "PostgreSQL"],
+  },
+];
+
+export const EDUCATION = [
+  {
+    degree: "B.E. Computer Science & Engineering",
+    institution: "Sri Krishna College of Technology (SKCT)",
+    period: "2022 – 2026",
+    metric: "8.6 CGPA",
+    highlight: "NPTEL Student Topper · Focus on Distributed Systems & Applied AI",
+  },
+  {
+    degree: "Higher Secondary Education",
+    institution: "St. Antony's Matric Hr Sec School",
+    period: "Completed 2022",
+    metric: "Class 12: 91% · Class 10: 90%",
+    highlight: "Strong foundation in Mathematics & Computer Science",
+  },
+];
+
+export const SKILL_GROUPS = [
+  {
+    category: "AI & Agentic Systems",
+    code: "01",
+    accent: "#22d3ee",
+    items: [
+      "LangGraph",
+      "LangChain",
+      "AI Agents",
+      "RAG Pipelines",
+      "PyTorch",
+      "Transformers",
+      "Whisper",
+      "HuggingFace",
+      "Fine-Tuning",
+    ],
+  },
+  {
+    category: "Languages",
+    code: "02",
+    accent: "#3b82f6",
+    items: ["Python", "TypeScript", "JavaScript", "Java", "C++"],
+  },
+  {
+    category: "Backend Engineering",
+    code: "03",
+    accent: "#a78bfa",
+    items: ["FastAPI", "Spring Boot", "REST APIs", "Celery", "Spring Security", "JWT / RBAC"],
+  },
+  {
+    category: "Frontend Engineering",
+    code: "04",
+    accent: "#38bdf8",
+    items: ["React", "Angular", "HTML5", "CSS3", "Framer Motion"],
+  },
+  {
+    category: "Data & Vector Stores",
+    code: "05",
+    accent: "#34d399",
+    items: ["PostgreSQL", "MySQL", "MongoDB", "ChromaDB", "Redis"],
+  },
+  {
+    category: "Cloud & DevOps",
+    code: "06",
+    accent: "#fbbf24",
+    items: ["Docker", "Kubernetes", "AWS", "GCP", "CI/CD"],
+  },
+];
+
+export const CERTIFICATIONS = [
+  { title: "NPTEL Student Topper", issuer: "Sri Krishna College of Technology", accent: "#3b82f6" },
+  { title: "Google Data Analytics", issuer: "Coursera Certified", accent: "#22d3ee" },
+  { title: "Advanced React", issuer: "Coursera Certified", accent: "#a78bfa" },
+  { title: "Programming in Java", issuer: "NPTEL Certified", accent: "#34d399" },
+  { title: "Whisper Medium Hindi STT", issuer: "Published on HuggingFace Hub", accent: "#fbbf24" },
+];
+
+export const NAV_ITEMS = [
+  { id: "home", label: "Overview" },
+  { id: "projects", label: "Work" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Stack" },
+  { id: "contact", label: "Contact" },
+];

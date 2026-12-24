@@ -1,0 +1,316 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Copy,
+  Check,
+  Send,
+  ArrowUpRight,
+  Code2,
+  Cpu,
+  Mic,
+} from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import SpotlightCard from "./SpotlightCard";
+import { PROFILE, SOCIAL_LINKS } from "../data/portfolio";
+
+const ICON_MAP = {
+  github: FaGithub,
+  linkedin: FaLinkedin,
+  huggingface: Mic,
+  leetcode: Code2,
+  gfg: Cpu,
+};
+
+export default function Contact({ onCopy }) {
+  const [copiedKey, setCopiedKey] = useState(null);
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+
+  const handleCopy = (key, value, toastMsg) => {
+    onCopy(value, toastMsg);
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(null), 2200);
+  };
+
+  const handleCompose = (e) => {
+    e.preventDefault();
+    const mailSubject = encodeURIComponent(subject.trim() || "Opportunity / Collaboration");
+    const mailBody = encodeURIComponent(
+      message.trim() || "Hi Shaikh Anis,\n\nI came across your portfolio and would love to connect."
+    );
+    window.location.href = `mailto:${PROFILE.email}?subject=${mailSubject}&body=${mailBody}`;
+  };
+
+  return (
+    <section id="contact" className="section-block">
+      <div className="section-divider" style={{ marginBottom: "clamp(56px, 7vw, 84px)" }} />
+      <div className="container">
+        <div className="contact-grid">
+          {/* Left details */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="eyebrow" style={{ marginBottom: 12 }}>
+              <span className="eyebrow-dot" />
+              Get In Touch
+            </div>
+            <h2 className="section-title" style={{ marginBottom: 16 }}>
+              Let&apos;s Build Something{" "}
+              <span className="gradient-text">Exceptional</span>
+            </h2>
+            <p className="section-subtitle">
+              Open to full-time software engineering & AI roles, freelance architecture work, and technical collaborations. Based in Coimbatore, India — available remotely worldwide.
+            </p>
+
+            <div className="contact-channels">
+              <div className="channel-row">
+                <div
+                  style={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: 10,
+                    background: "rgba(59, 130, 246, 0.14)",
+                    border: "1px solid rgba(59, 130, 246, 0.3)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  <Mail size={17} color="#60a5fa" />
+                </div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "#64748b" }}>
+                    EMAIL
+                  </div>
+                  <a
+                    href={`mailto:${PROFILE.email}`}
+                    style={{
+                      fontSize: 14,
+                      fontWeight: 500,
+                      color: "#f8fafc",
+                      display: "block",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                    }}
+                  >
+                    {PROFILE.email}
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  onClick={() => handleCopy("email", PROFILE.email, "Email copied to clipboard")}
+                  aria-label="Copy email address"
+                >
+                  {copiedKey === "email" ? <Check size={15} color="#34d399" /> : <Copy size={15} />}
+                </button>
+              </div>
+
+              <div className="channel-row">
+                <div
+                  style={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: 10,
+                    background: "rgba(34, 211, 238, 0.14)",
+                    border: "1px solid rgba(34, 211, 238, 0.3)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  <Phone size={17} color="#22d3ee" />
+                </div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "#64748b" }}>
+                    PHONE
+                  </div>
+                  <a href={PROFILE.phoneHref} style={{ fontSize: 14, fontWeight: 500, color: "#f8fafc" }}>
+                    {PROFILE.phone}
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  onClick={() => handleCopy("phone", PROFILE.phone, "Phone number copied")}
+                  aria-label="Copy phone number"
+                >
+                  {copiedKey === "phone" ? <Check size={15} color="#34d399" /> : <Copy size={15} />}
+                </button>
+              </div>
+
+              <div className="channel-row">
+                <div
+                  style={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: 10,
+                    background: "rgba(52, 211, 153, 0.14)",
+                    border: "1px solid rgba(52, 211, 153, 0.3)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
+                >
+                  <MapPin size={17} color="#34d399" />
+                </div>
+                <div>
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "#64748b" }}>
+                    LOCATION & TIMEZONE
+                  </div>
+                  <div style={{ fontSize: 14, fontWeight: 500, color: "#f8fafc" }}>
+                    {PROFILE.location} · {PROFILE.timezone}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Quick Connect Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+          >
+            <SpotlightCard accent="rgba(59, 130, 246, 0.18)">
+              <div style={{ padding: "clamp(24px, 3.5vw, 34px)" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    marginBottom: 20,
+                  }}
+                >
+                  <div>
+                    <h3 style={{ fontSize: 19, fontWeight: 700, marginBottom: 2 }}>Quick Message</h3>
+                    <p style={{ fontSize: 13, color: "#94a3b8" }}>
+                      Draft a note and launch directly in your mail client.
+                    </p>
+                  </div>
+                  <span
+                    style={{
+                      fontFamily: "var(--font-mono)",
+                      fontSize: 10.5,
+                      color: "#34d399",
+                      background: "rgba(16, 185, 129, 0.1)",
+                      border: "1px solid rgba(16, 185, 129, 0.25)",
+                      padding: "4px 10px",
+                      borderRadius: 999,
+                    }}
+                  >
+                    Replies Fast
+                  </span>
+                </div>
+
+                <form onSubmit={handleCompose} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                  <div>
+                    <label
+                      htmlFor="contact-subject"
+                      style={{
+                        display: "block",
+                        fontFamily: "var(--font-mono)",
+                        fontSize: 11,
+                        color: "#94a3b8",
+                        marginBottom: 6,
+                      }}
+                    >
+                      SUBJECT
+                    </label>
+                    <input
+                      id="contact-subject"
+                      className="contact-input"
+                      type="text"
+                      value={subject}
+                      onChange={(e) => setSubject(e.target.value)}
+                      placeholder="Full Stack / Agentic AI Role, Project Inquiry..."
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      style={{
+                        display: "block",
+                        fontFamily: "var(--font-mono)",
+                        fontSize: 11,
+                        color: "#94a3b8",
+                        marginBottom: 6,
+                      }}
+                    >
+                      MESSAGE
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      className="contact-textarea"
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder="Share a quick overview of your team, role, or project..."
+                    />
+                  </div>
+
+                  <button type="submit" className="btn btn-primary" style={{ width: "100%", padding: "13px 20px" }}>
+                    <Send size={15} />
+                    Open in Mail Client
+                  </button>
+                </form>
+
+                <div
+                  style={{
+                    marginTop: 22,
+                    paddingTop: 18,
+                    borderTop: "1px solid rgba(255,255,255,0.07)",
+                  }}
+                >
+                  <div
+                    style={{
+                      fontFamily: "var(--font-mono)",
+                      fontSize: 10.5,
+                      color: "#64748b",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.1em",
+                      marginBottom: 12,
+                    }}
+                  >
+                    Connect Across Platforms
+                  </div>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))", gap: 8 }}>
+                    {SOCIAL_LINKS.map((item) => {
+                      const Icon = ICON_MAP[item.id];
+                      return (
+                        <a
+                          key={item.id}
+                          href={item.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="social-chip"
+                          style={{ justifyContent: "space-between", padding: "9px 12px" }}
+                        >
+                          <span style={{ display: "inline-flex", alignItems: "center", gap: 7 }}>
+                            <Icon size={13} color={item.accent} />
+                            {item.label}
+                          </span>
+                          <ArrowUpRight size={12} color="#64748b" />
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </SpotlightCard>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
