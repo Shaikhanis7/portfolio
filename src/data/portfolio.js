@@ -6,13 +6,13 @@ export const PROFILE = {
     "System Engineer (Junior FDE) @ TCS",
     "Full Stack & Agentic AI Engineer",
     "RAG & LLM Systems Architect",
-    "CCDV Certified Developer",
+    "CCDF — Claude Certified Developer",
   ],
-  bio: "TCS System Engineer (Junior FDE) and CCDV Certified developer based in Chennai. I engineer production web platforms and autonomous AI systems — combining clean full-stack architecture with LangGraph multi-agent orchestration, hybrid RAG pipelines, and fine-tuned speech models.",
+  bio: "TCS System Engineer (Junior FDE) and Claude Certified Developer – Foundations (CCDF) engineer based in Chennai. I engineer production web platforms and autonomous AI systems — combining clean full-stack architecture with LangGraph multi-agent orchestration, hybrid RAG pipelines, and fine-tuned speech models.",
   location: "Chennai, India",
   timezone: "IST (UTC+5:30)",
   degreeShort: "B.E. CSE · SKCT · 2026",
-  availability: "TCS System Engineer (Junior FDE) · CCDV Certified",
+  availability: "TCS System Engineer (Junior FDE) · CCDF Certified",
   email: "shaikhaniscoder07@gmail.com",
   phone: "+91 7548899769",
   phoneHref: "tel:+917548899769",
@@ -203,7 +203,7 @@ export const EXPERIENCE = [
     bullets: [
       "Engineering enterprise-grade full-stack applications and AI-enabled software solutions as a Junior Forward Deployed Engineer (FDE) in Chennai.",
       "Delivering modular frontend and backend services with strong focus on system reliability, security, and maintainable production code.",
-      "Applying CCDV-certified engineering practices alongside modern cloud, containerization, and agentic AI architecture patterns.",
+      "Applying Claude Certified Developer – Foundations (CCDF) best practices alongside modern cloud, containerization, and agentic AI architecture patterns.",
     ],
     stack: ["Java", "Python", "React", "FastAPI", "Spring Boot", "PostgreSQL", "Docker", "Agentic AI"],
   },
@@ -292,7 +292,7 @@ export const SKILL_GROUPS = [
 ];
 
 export const CERTIFICATIONS = [
-  { title: "CCDV Certified", issuer: "Verified Technical Certification", accent: "#34d399" },
+  { title: "CCDF — Claude Certified Developer", issuer: "Foundations · Anthropic", accent: "#34d399" },
   { title: "NPTEL Student Topper", issuer: "Sri Krishna College of Technology", accent: "#3b82f6" },
   { title: "Google Data Analytics", issuer: "Coursera Certified", accent: "#22d3ee" },
   { title: "Advanced React", issuer: "Coursera Certified", accent: "#a78bfa" },

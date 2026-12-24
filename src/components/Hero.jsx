@@ -117,7 +117,7 @@ export default function Hero({ onCopy }) {
               </span>
               <span className="hero-meta-item">
                 <Award size={14} color="#34d399" />
-                CCDV Certified · NPTEL Topper
+                CCDF (Claude Certified) · NPTEL Topper
               </span>
             </div>
 
@@ -245,7 +245,7 @@ export default function Hero({ onCopy }) {
                             borderRadius: 999,
                           }}
                         >
-                          CCDV
+                          CCDF
                         </span>
                       </div>
 
@@ -255,7 +255,7 @@ export default function Hero({ onCopy }) {
                           <strong>System Engineer (Junior FDE)</strong> · TCS
                         </span>
                         <span className="telemetry-k">certified</span>
-                        <span className="telemetry-v">CCDV Certified · NPTEL Student Topper</span>
+                        <span className="telemetry-v">Claude Certified Dev Foundations (CCDF)</span>
                         <span className="telemetry-k">core_stack</span>
                         <span className="telemetry-v">React · FastAPI · LangGraph · Spring Boot</span>
                         <span className="telemetry-k">prior_exp</span>

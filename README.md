@@ -2,7 +2,7 @@
 
 <div align="center">
 
-![Role](https://img.shields.io/badge/TCS%20System%20Engineer%20(Junior%20FDE)%20%7C%20CCDV%20Certified-Shaikh%20Anis-2563eb?style=for-the-badge&logoColor=white)
+![Role](https://img.shields.io/badge/TCS%20System%20Engineer%20(Junior%20FDE)%20%7C%20CCDF%20Certified-Shaikh%20Anis-2563eb?style=for-the-badge&logoColor=white)
 
 [![GitHub](https://img.shields.io/badge/GitHub-Shaikhanis7-181717?style=for-the-badge&logo=github)](https://github.com/Shaikhanis7)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/shaikh-anis-s/)
@@ -15,7 +15,7 @@
 
 ## Overview
 
-Personal developer portfolio for **Shaikh Anis** — **TCS System Engineer (Junior FDE)**, **CCDV Certified**, and Full Stack & Agentic AI Engineer based in **Chennai, India**. Engineered with **React 18**, **Vite**, **Three.js**, and **Framer Motion** around an obsidian telemetry aesthetic with high-contrast typography, cursor-tracked spotlight cards, a viewport-locked WebGL neural constellation, and a `Ctrl+K` / `⌘K` Command Palette.
+Personal developer portfolio for **Shaikh Anis** — **TCS System Engineer (Junior FDE)**, **Claude Certified Developer – Foundations (CCDF)**, and Full Stack & Agentic AI Engineer based in **Chennai, India**. Engineered with **React 18**, **Vite**, **Three.js**, and **Framer Motion** around an obsidian telemetry aesthetic with high-contrast typography, cursor-tracked spotlight cards, a viewport-locked WebGL neural constellation, and a `Ctrl+K` / `⌘K` Command Palette.
 
 ---
 
@@ -117,4 +117,4 @@ npm run preview
 - **Phone**: +91 7548899769
 - **LinkedIn**: [linkedin.com/in/shaikh-anis-s](https://www.linkedin.com/in/shaikh-anis-s/)
 - **Location**: Chennai, India
-- **Current Role**: System Engineer (Junior FDE), Tata Consultancy Services (TCS) · CCDV Certified
+- **Current Role**: System Engineer (Junior FDE), Tata Consultancy Services (TCS) · Claude Certified Developer – Foundations (CCDF)
