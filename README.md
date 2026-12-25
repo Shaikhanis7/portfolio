@@ -21,7 +21,7 @@ Personal developer portfolio for **Shaikh Anis** — **TCS System Engineer (Juni
 
 ## Key Features
 
-- **Interactive WebGL Neural Field** — Viewport-locked Three.js constellation with depth fog, mouse parallax, scroll-linked camera drift, and reduced-motion support.
+- **Multi-Layer WebGL Neural & Spatial Scene** — Viewport-locked Three.js architecture featuring procedural soft-glow starfield, living neural lattice with traveling synaptic pulses, sculptural gyroscope AI core with orbital rings, undulating signal-wave field, and scroll-choreographed polyhedra with full `prefers-reduced-motion` and tab-visibility throttling.
 - **Command Palette (`Ctrl+K` / `⌘K`)** — Keyboard-navigable spotlight menu for jumping to sections, opening projects/profiles, or copying email & phone in one keystroke.
 - **Interactive Engineering Console** — Multi-tab hero telemetry widget showcasing profile specs (`profile.ts`), interactive 6-pass Agentic pipeline (`agent.flow`), and verified engineering benchmarks (`metrics`).
 - **Filterable Bento Project Showcase** — Category filtering (`All`, `Agentic AI`, `ML / NLP`, `Full Stack`) with architecture pipeline callouts and Whisper WER/CER benchmark bars.
