@@ -49,7 +49,7 @@ export default function Skills() {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.42, delay: idx * 0.05 }}
               >
-                <SpotlightCard accent={`${group.accent}22`} style={{ height: "100%" }}>
+                <SpotlightCard accent={`${group.accent}22`} tilt={7.5} style={{ height: "100%" }}>
                   <div className="skill-card-body">
                     <div
                       style={{

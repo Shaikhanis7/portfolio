@@ -181,7 +181,7 @@ export default function Contact({ onCopy }) {
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5, delay: 0.08 }}
           >
-            <SpotlightCard accent="rgba(59, 130, 246, 0.18)">
+            <SpotlightCard accent="rgba(59, 130, 246, 0.18)" tilt={4.5}>
               <div style={{ padding: "clamp(24px, 3.5vw, 34px)" }}>
                 <div
                   style={{

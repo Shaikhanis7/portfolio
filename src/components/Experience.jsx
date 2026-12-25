@@ -31,7 +31,10 @@ export default function Experience() {
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5, delay: idx * 0.08 }}
           >
-            <SpotlightCard accent={item.current ? "rgba(52, 211, 153, 0.16)" : "rgba(59, 130, 246, 0.16)"}>
+            <SpotlightCard
+              accent={item.current ? "rgba(52, 211, 153, 0.16)" : "rgba(59, 130, 246, 0.16)"}
+              tilt={3.2}
+            >
               <div className="exp-card-body">
                 <div className="exp-header">
                   <div className="exp-company-wrap">

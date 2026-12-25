@@ -82,6 +82,7 @@ export default function Projects() {
                 <SpotlightCard
                   className={isFeaturedWide ? "luminous" : ""}
                   accent={`${project.accent}26`}
+                  tilt={isFeaturedWide ? 3.5 : 7}
                   style={{ height: "100%" }}
                 >
                   <div className="project-card-inner">

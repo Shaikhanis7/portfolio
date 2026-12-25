@@ -224,7 +224,11 @@ button {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ── Spotlight Card ──────────────────────────────────────────── */
+/* ── Spotlight 3D Card ───────────────────────────────────────── */
+.card-3d-stage {
+  perspective: 1100px;
+}
+
 .spotlight-card {
   position: relative;
   border-radius: var(--radius-lg);
@@ -233,10 +237,13 @@ button {
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-hairline);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 22px 52px -26px rgba(0, 0, 0, 0.8);
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    0 22px 52px -26px rgba(0, 0, 0, 0.85);
   overflow: hidden;
-  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: border-color 0.25s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
 }
 
 .spotlight-card::before {
@@ -249,11 +256,11 @@ button {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.16),
     transparent
   );
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
 }
 
 .spotlight-card.luminous::before {
@@ -262,31 +269,65 @@ button {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(59, 130, 246, 0.55),
-    rgba(34, 211, 238, 0.5),
+    rgba(59, 130, 246, 0.62),
+    rgba(34, 211, 238, 0.56),
     transparent
   );
 }
 
-.spotlight-card:hover {
-  border-color: var(--border-hover);
+.spotlight-card:hover,
+.spotlight-card.is-tilting {
+  border-color: rgba(148, 163, 184, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 32px 72px -24px rgba(0, 0, 0, 0.92),
+    0 0 34px -14px rgba(59, 130, 246, 0.32);
 }
 
-.spotlight-card-glow {
+.spotlight-card-glow,
+.spotlight-card-sheen,
+.spotlight-card-rim {
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.3s ease;
+}
+
+.spotlight-card-glow {
   z-index: 0;
 }
 
-.spotlight-card:hover .spotlight-card-glow {
+.spotlight-card-sheen {
+  z-index: 2;
+  mix-blend-mode: screen;
+}
+
+.spotlight-card-rim {
+  z-index: 2;
+  padding: 1px;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+.spotlight-card:hover .spotlight-card-glow,
+.spotlight-card:hover .spotlight-card-sheen,
+.spotlight-card:hover .spotlight-card-rim {
   opacity: 1;
 }
 
 @media (hover: none) {
-  .spotlight-card:hover .spotlight-card-glow {
+  .spotlight-card:hover .spotlight-card-glow,
+  .spotlight-card:hover .spotlight-card-sheen,
+  .spotlight-card:hover .spotlight-card-rim {
     opacity: 0;
   }
 }
@@ -295,6 +336,8 @@ button {
   position: relative;
   z-index: 1;
   height: 100%;
+  transform: translateZ(16px);
+  transform-style: preserve-3d;
 }
 
 /* ── Buttons ─────────────────────────────────────────────────── */
@@ -1199,17 +1242,19 @@ button {
 .cert-card {
   padding: 15px 16px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(255, 255, 255, 0.028);
   border: 1px solid var(--border-hairline);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 14px 32px -20px rgba(0, 0, 0, 0.75);
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.25s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
 }
 
 .cert-card:hover {
   border-color: var(--border-hover);
-  transform: translateY(-2px);
+  transform: perspective(700px) translateY(-4px) rotateX(3deg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 22px 44px -18px rgba(0, 0, 0, 0.85), 0 0 24px -12px rgba(59, 130, 246, 0.28);
 }
 
 /* ── Contact ─────────────────────────────────────────────────── */

@@ -171,7 +171,7 @@ export default function Hero({ onCopy }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
           >
-            <SpotlightCard className="console-card luminous" accent="rgba(34, 211, 238, 0.14)">
+            <SpotlightCard className="console-card luminous" accent="rgba(34, 211, 238, 0.16)" tilt={5.5}>
               <div className="console-header">
                 <div className="console-dots" aria-hidden="true">
                   <span />
@@ -475,7 +475,7 @@ export default function Hero({ onCopy }) {
           transition={{ duration: 0.65, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
         >
           {METRICS.map((item) => (
-            <SpotlightCard key={item.label} className="metric-tile">
+            <SpotlightCard key={item.label} className="metric-tile" tilt={8.5}>
               <div className="metric-value gradient-text">{item.value}</div>
               <div className="metric-label">{item.label}</div>
               <div className="metric-detail">{item.detail}</div>
