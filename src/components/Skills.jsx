@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   Bot,
@@ -7,9 +8,11 @@ import {
   Database,
   Cloud,
   Award,
+  ArrowUpRight,
+  BadgeCheck,
 } from "lucide-react";
 import SpotlightCard from "./SpotlightCard";
-import { CERTIFICATIONS, SKILL_GROUPS } from "../data/portfolio";
+import { CERTIFICATIONS, CREDLY_BADGES, SKILL_GROUPS } from "../data/portfolio";
 
 const SKILL_ICONS = {
   "01": Bot,
@@ -21,6 +24,20 @@ const SKILL_ICONS = {
 };
 
 export default function Skills() {
+  useEffect(() => {
+    const existing = document.querySelector('script[src*="cdn.credly.com/assets/utilities/embed.js"]');
+    if (existing) existing.remove();
+
+    const script = document.createElement("script");
+    script.src = "https://cdn.credly.com/assets/utilities/embed.js";
+    script.async = true;
+    document.body.appendChild(script);
+
+    return () => {
+      script.remove();
+    };
+  }, []);
+
   return (
     <section id="skills" className="section-block">
       <div className="section-divider" style={{ marginBottom: "clamp(56px, 7vw, 84px)" }} />
@@ -100,8 +117,104 @@ export default function Skills() {
           })}
         </div>
 
-        {/* Certifications & Recognition */}
-        <div style={{ marginTop: 42 }}>
+        {/* Verified Credly Badges (CCDP & CCDF) */}
+        <div style={{ marginTop: 48 }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              flexWrap: "wrap",
+              gap: 10,
+              marginBottom: 8,
+            }}
+          >
+            <div
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                fontFamily: "var(--font-mono)",
+                fontSize: 11,
+                textTransform: "uppercase",
+                letterSpacing: "0.14em",
+                color: "#22d3ee",
+              }}
+            >
+              <BadgeCheck size={14} color="#34d399" />
+              Verified Credly Certifications (CCDP & CCDF)
+            </div>
+            <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "#64748b" }}>
+              Click any badge to verify live on Credly
+            </span>
+          </div>
+
+          <div className="credly-showcase-grid">
+            {CREDLY_BADGES.map((badge) => (
+              <SpotlightCard
+                key={badge.id}
+                className="luminous"
+                accent={`${badge.accent}24`}
+                tilt={0}
+                style={{ height: "100%" }}
+              >
+                <div className="credly-card-body">
+                  <div className="credly-embed-shell">
+                    <div
+                      data-iframe-width="150"
+                      data-iframe-height="270"
+                      data-share-badge-id={badge.id}
+                      data-share-badge-host="https://www.credly.com"
+                    />
+                  </div>
+
+                  <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 10 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+                      <span
+                        className="project-badge"
+                        style={{
+                          color: badge.accent,
+                          background: `${badge.accent}1c`,
+                          border: `1px solid ${badge.accent}44`,
+                        }}
+                      >
+                        {badge.code} · {badge.level}
+                      </span>
+                    </div>
+
+                    <h3 style={{ fontSize: 18, fontWeight: 700, lineHeight: 1.25 }}>
+                      {badge.title}
+                    </h3>
+
+                    <p style={{ fontSize: 13, color: "#94a3b8", lineHeight: 1.6 }}>
+                      {badge.summary}
+                    </p>
+
+                    <div style={{ marginTop: "auto", paddingTop: 6 }}>
+                      <a
+                        href={badge.verifyUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="project-link-btn"
+                        style={{
+                          background: `${badge.accent}20`,
+                          border: `1px solid ${badge.accent}52`,
+                          color: "#f8fafc",
+                        }}
+                      >
+                        Verify on Credly
+                        <ArrowUpRight size={14} />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </SpotlightCard>
+            ))}
+          </div>
+        </div>
+
+        {/* Additional Credentials & Published Models */}
+        <div style={{ marginTop: 30 }}>
           <div
             style={{
               fontFamily: "var(--font-mono)",
@@ -109,23 +222,46 @@ export default function Skills() {
               textTransform: "uppercase",
               letterSpacing: "0.14em",
               color: "#64748b",
-              marginBottom: 14,
+              marginBottom: 12,
             }}
           >
-            Certifications & Published Artifacts
+            Additional Credentials & Published Artifacts
           </div>
           <div className="certs-grid">
-            {CERTIFICATIONS.map((cert) => (
-              <div key={cert.title} className="cert-card">
-                <Award size={16} color={cert.accent} style={{ marginTop: 2, flexShrink: 0 }} />
-                <div>
-                  <div style={{ fontSize: 13.5, fontWeight: 600, color: "#f8fafc", lineHeight: 1.3 }}>
-                    {cert.title}
+            {CERTIFICATIONS.map((cert) =>
+              cert.url ? (
+                <a
+                  key={cert.title}
+                  href={cert.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="cert-card cert-card-link"
+                >
+                  <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
+                    <Award size={16} color={cert.accent} style={{ marginTop: 2, flexShrink: 0 }} />
+                    <div>
+                      <div style={{ fontSize: 13.5, fontWeight: 600, color: "#f8fafc", lineHeight: 1.3 }}>
+                        {cert.title}
+                      </div>
+                      <div style={{ fontSize: 12, color: "#94a3b8", marginTop: 3 }}>{cert.issuer}</div>
+                    </div>
                   </div>
-                  <div style={{ fontSize: 12, color: "#94a3b8", marginTop: 3 }}>{cert.issuer}</div>
+                  <ArrowUpRight size={15} color={cert.accent} style={{ flexShrink: 0, marginTop: 2 }} />
+                </a>
+              ) : (
+                <div key={cert.title} className="cert-card">
+                  <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
+                    <Award size={16} color={cert.accent} style={{ marginTop: 2, flexShrink: 0 }} />
+                    <div>
+                      <div style={{ fontSize: 13.5, fontWeight: 600, color: "#f8fafc", lineHeight: 1.3 }}>
+                        {cert.title}
+                      </div>
+                      <div style={{ fontSize: 12, color: "#94a3b8", marginTop: 3 }}>{cert.issuer}</div>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              )
+            )}
           </div>
         </div>
       </div>

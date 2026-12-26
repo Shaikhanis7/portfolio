@@ -79,10 +79,14 @@ export default function Navbar({ activeSection, onOpenCommand }) {
             <span className="kbd-badge">Ctrl K</span>
           </button>
 
-          <a href={`mailto:${PROFILE.email}`} className="btn btn-primary nav-cta-sm">
+          <button
+            type="button"
+            onClick={() => scrollTo("contact")}
+            className="btn btn-primary nav-cta-sm"
+          >
             Hire Me
             <ArrowUpRight size={14} />
-          </a>
+          </button>
         </div>
 
         <div className="mobile-controls">
@@ -179,13 +183,14 @@ export default function Navbar({ activeSection, onOpenCommand }) {
                 >
                   <Command size={14} /> Quick Jump
                 </button>
-                <a
-                  href={`mailto:${PROFILE.email}`}
+                <button
+                  type="button"
+                  onClick={() => scrollTo("contact")}
                   className="btn btn-primary"
                   style={{ padding: "10px 12px", fontSize: 13 }}
                 >
                   Hire Me <ArrowUpRight size={14} />
-                </a>
+                </button>
               </div>
             </div>
           </motion.div>

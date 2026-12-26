@@ -10,7 +10,7 @@ import {
   CornerDownLeft,
   X,
 } from "lucide-react";
-import { NAV_ITEMS, PROFILE, PROJECTS, SOCIAL_LINKS } from "../data/portfolio";
+import { CREDLY_BADGES, NAV_ITEMS, PROFILE, PROJECTS, SOCIAL_LINKS } from "../data/portfolio";
 
 export default function CommandPalette({ open, onClose, onCopy }) {
   const [query, setQuery] = useState("");
@@ -62,14 +62,27 @@ export default function CommandPalette({ open, onClose, onCopy }) {
       {
         id: "send-email",
         group: "Quick Actions",
-        label: "Compose Email to Shaikh Anis",
-        hint: "mailto",
+        label: "Compose Email in Gmail",
+        hint: "Gmail",
         icon: Mail,
         run: () => {
-          window.location.href = `mailto:${PROFILE.email}`;
+          window.open(
+            `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}`,
+            "_blank",
+            "noopener,noreferrer"
+          );
         },
       },
     ];
+
+    const certActions = CREDLY_BADGES.map((b) => ({
+      id: `credly-${b.code}`,
+      group: "Certifications",
+      label: `Verify ${b.code} — ${b.title}`,
+      hint: "Credly",
+      icon: ExternalLink,
+      run: () => window.open(b.verifyUrl, "_blank", "noopener,noreferrer"),
+    }));
 
     const socialActions = SOCIAL_LINKS.map((s) => ({
       id: `social-${s.id}`,
@@ -80,7 +93,7 @@ export default function CommandPalette({ open, onClose, onCopy }) {
       run: () => window.open(s.href, "_blank", "noopener,noreferrer"),
     }));
 
-    return [...navActions, ...quickActions, ...projectActions, ...socialActions];
+    return [...navActions, ...quickActions, ...certActions, ...projectActions, ...socialActions];
   }, [onCopy]);
 
   const filtered = useMemo(() => {

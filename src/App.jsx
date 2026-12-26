@@ -14,7 +14,8 @@ import { NAV_ITEMS } from "./data/portfolio";
 
 const MARQUEE_ITEMS = [
   "TCS System Engineer (Junior FDE)",
-  "CCDF · Claude Certified Developer",
+  "CCDP · Claude Certified Developer Pro",
+  "CCDF · Claude Certified Foundations",
   "LangGraph & Agentic AI",
   "Hybrid RAG Pipelines",
   "React & FastAPI",

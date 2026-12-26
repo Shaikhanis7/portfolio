@@ -6,13 +6,13 @@ export const PROFILE = {
     "System Engineer (Junior FDE) @ TCS",
     "Full Stack & Agentic AI Engineer",
     "RAG & LLM Systems Architect",
-    "CCDF — Claude Certified Developer",
+    "CCDP & CCDF Certified Developer",
   ],
-  bio: "TCS System Engineer (Junior FDE) and Claude Certified Developer – Foundations (CCDF) engineer based in Chennai. I engineer production web platforms and autonomous AI systems — combining clean full-stack architecture with LangGraph multi-agent orchestration, hybrid RAG pipelines, and fine-tuned speech models.",
+  bio: "TCS System Engineer (Junior FDE) with Claude Certified Developer – Professional (CCDP) & Foundations (CCDF) credentials, based in Chennai. I engineer production web platforms and autonomous AI systems — combining clean full-stack architecture with LangGraph multi-agent orchestration, hybrid RAG pipelines, and fine-tuned speech models.",
   location: "Chennai, India",
   timezone: "IST (UTC+5:30)",
   degreeShort: "B.E. CSE · SKCT · 2026",
-  availability: "TCS System Engineer (Junior FDE) · CCDF Certified",
+  availability: "TCS System Engineer (Junior FDE) · CCDP & CCDF Certified",
   email: "shaikhaniscoder07@gmail.com",
   phone: "+91 7548899769",
   phoneHref: "tel:+917548899769",
@@ -203,7 +203,7 @@ export const EXPERIENCE = [
     bullets: [
       "Engineering enterprise-grade full-stack applications and AI-enabled software solutions as a Junior Forward Deployed Engineer (FDE) in Chennai.",
       "Delivering modular frontend and backend services with strong focus on system reliability, security, and maintainable production code.",
-      "Applying Claude Certified Developer – Foundations (CCDF) best practices alongside modern cloud, containerization, and agentic AI architecture patterns.",
+      "Applying Claude Certified Developer – Professional (CCDP) & Foundations (CCDF) practices alongside modern cloud, containerization, and agentic AI architecture patterns.",
     ],
     stack: ["Java", "Python", "React", "FastAPI", "Spring Boot", "PostgreSQL", "Docker", "Agentic AI"],
   },
@@ -291,13 +291,57 @@ export const SKILL_GROUPS = [
   },
 ];
 
+export const CREDLY_BADGES = [
+  {
+    id: "0749cd17-09ae-4043-9e00-e5bfc13866db",
+    code: "CCDP",
+    level: "Professional",
+    title: "Claude Certified Developer — Professional",
+    issuer: "Credly Verified Credential",
+    summary: "Advanced production architecture, agentic workflows, tool use, and evaluation with Claude.",
+    verifyUrl: "https://www.credly.com/badges/0749cd17-09ae-4043-9e00-e5bfc13866db/public_url",
+    accent: "#3b82f6",
+  },
+  {
+    id: "31dcf7a4-9ea0-4af3-af2b-691ef8d08ed9",
+    code: "CCDF",
+    level: "Foundations",
+    title: "Claude Certified Developer — Foundations",
+    issuer: "Credly Verified Credential",
+    summary: "Core Claude API engineering, prompt architecture, structured outputs, and applied LLM patterns.",
+    verifyUrl: "https://www.credly.com/badges/31dcf7a4-9ea0-4af3-af2b-691ef8d08ed9/public_url",
+    accent: "#34d399",
+  },
+];
+
 export const CERTIFICATIONS = [
-  { title: "CCDF — Claude Certified Developer", issuer: "Foundations · Anthropic", accent: "#34d399" },
-  { title: "NPTEL Student Topper", issuer: "Sri Krishna College of Technology", accent: "#3b82f6" },
-  { title: "Google Data Analytics", issuer: "Coursera Certified", accent: "#22d3ee" },
-  { title: "Advanced React", issuer: "Coursera Certified", accent: "#a78bfa" },
-  { title: "Programming in Java", issuer: "NPTEL Certified", accent: "#38bdf8" },
-  { title: "Whisper Medium Hindi STT", issuer: "Published on HuggingFace Hub", accent: "#fbbf24" },
+  {
+    title: "Whisper Medium Hindi STT",
+    issuer: "Published Model · HuggingFace Hub",
+    accent: "#fbbf24",
+    url: "https://huggingface.co/ShaikhAnis007/whisper-medium-hindi",
+    cta: "View Model",
+  },
+  {
+    title: "NPTEL Student Topper",
+    issuer: "Sri Krishna College of Technology",
+    accent: "#3b82f6",
+  },
+  {
+    title: "Google Data Analytics",
+    issuer: "Coursera Certified",
+    accent: "#22d3ee",
+  },
+  {
+    title: "Advanced React",
+    issuer: "Coursera Certified",
+    accent: "#a78bfa",
+  },
+  {
+    title: "Programming in Java",
+    issuer: "NPTEL Certified",
+    accent: "#38bdf8",
+  },
 ];
 
 export const NAV_ITEMS = [

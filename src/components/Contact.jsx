@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import {
   Mail,
@@ -35,13 +35,25 @@ export default function Contact({ onCopy }) {
     setTimeout(() => setCopiedKey(null), 2200);
   };
 
-  const handleCompose = (e) => {
+  const { gmailUrl, mailtoUrl, formattedDraft } = useMemo(() => {
+    const cleanSubject = subject.trim() || "Opportunity / Collaboration";
+    const cleanBody =
+      message.trim() || "Hi Shaikh Anis,\n\nI came across your portfolio and would love to connect.";
+    const encSub = encodeURIComponent(cleanSubject);
+    const encBody = encodeURIComponent(cleanBody);
+
+    return {
+      gmailUrl: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+        PROFILE.email
+      )}&su=${encSub}&body=${encBody}`,
+      mailtoUrl: `mailto:${PROFILE.email}?subject=${encSub}&body=${encBody}`,
+      formattedDraft: `To: ${PROFILE.email}\nSubject: ${cleanSubject}\n\n${cleanBody}`,
+    };
+  }, [subject, message]);
+
+  const handleOpenGmail = (e) => {
     e.preventDefault();
-    const mailSubject = encodeURIComponent(subject.trim() || "Opportunity / Collaboration");
-    const mailBody = encodeURIComponent(
-      message.trim() || "Hi Shaikh Anis,\n\nI came across your portfolio and would love to connect."
-    );
-    window.location.href = `mailto:${PROFILE.email}?subject=${mailSubject}&body=${mailBody}`;
+    window.open(gmailUrl, "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -90,7 +102,9 @@ export default function Contact({ onCopy }) {
                     EMAIL
                   </div>
                   <a
-                    href={`mailto:${PROFILE.email}`}
+                    href={gmailUrl}
+                    target="_blank"
+                    rel="noreferrer"
                     style={{
                       fontSize: 14,
                       fontWeight: 500,
@@ -188,13 +202,14 @@ export default function Contact({ onCopy }) {
                     display: "flex",
                     justifyContent: "space-between",
                     alignItems: "center",
+                    gap: 10,
                     marginBottom: 20,
                   }}
                 >
                   <div>
                     <h3 style={{ fontSize: 19, fontWeight: 700, marginBottom: 2 }}>Quick Message</h3>
                     <p style={{ fontSize: 13, color: "#94a3b8" }}>
-                      Draft a note and launch directly in your mail client.
+                      Compose directly in Gmail, your default mail app, or copy the draft.
                     </p>
                   </div>
                   <span
@@ -206,13 +221,14 @@ export default function Contact({ onCopy }) {
                       border: "1px solid rgba(16, 185, 129, 0.25)",
                       padding: "4px 10px",
                       borderRadius: 999,
+                      whiteSpace: "nowrap",
                     }}
                   >
                     Replies Fast
                   </span>
                 </div>
 
-                <form onSubmit={handleCompose} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+                <form onSubmit={handleOpenGmail} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                   <div>
                     <label
                       htmlFor="contact-subject"
@@ -260,8 +276,29 @@ export default function Contact({ onCopy }) {
 
                   <button type="submit" className="btn btn-primary" style={{ width: "100%", padding: "13px 20px" }}>
                     <Send size={15} />
-                    Open in Mail Client
+                    Compose in Gmail
+                    <ArrowUpRight size={14} />
                   </button>
+
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+                    <a
+                      href={mailtoUrl}
+                      className="btn btn-secondary"
+                      style={{ fontSize: 13, padding: "10px 12px" }}
+                    >
+                      <Mail size={14} />
+                      Mail App
+                    </a>
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      style={{ fontSize: 13, padding: "10px 12px" }}
+                      onClick={() => handleCopy("draft", formattedDraft, "Email & draft copied to clipboard")}
+                    >
+                      {copiedKey === "draft" ? <Check size={14} color="#34d399" /> : <Copy size={14} />}
+                      {copiedKey === "draft" ? "Draft Copied" : "Copy Draft"}
+                    </button>
+                  </div>
                 </form>
 
                 <div

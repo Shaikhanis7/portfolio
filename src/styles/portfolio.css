@@ -334,10 +334,8 @@ button {
 
 .spotlight-card-content {
   position: relative;
-  z-index: 1;
+  z-index: 4;
   height: 100%;
-  transform: translateZ(16px);
-  transform-style: preserve-3d;
 }
 
 /* ── Buttons ─────────────────────────────────────────────────── */
@@ -370,10 +368,10 @@ button {
 }
 
 .btn-primary:hover {
-  transform: translateY(-1px);
+  filter: brightness(1.08);
   box-shadow:
-    0 1px 0 inset rgba(255, 255, 255, 0.32),
-    0 14px 34px -6px rgba(37, 99, 235, 0.82);
+    0 1px 0 inset rgba(255, 255, 255, 0.34),
+    0 14px 34px -6px rgba(37, 99, 235, 0.85);
 }
 
 .btn-secondary {
@@ -383,9 +381,8 @@ button {
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.085);
+  background: rgba(255, 255, 255, 0.09);
   border-color: var(--border-hover);
-  transform: translateY(-1px);
 }
 
 .btn-ghost {
@@ -1109,7 +1106,12 @@ button {
   min-height: 38px;
   padding: 8px 14px;
   border-radius: 9px;
-  transition: all 0.2s ease;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.project-link-btn:hover {
+  filter: brightness(1.1);
 }
 
 .pipeline-box {
@@ -1232,29 +1234,85 @@ button {
   height: 100%;
 }
 
+.spotlight-card.no-tilt {
+  transform-style: flat;
+  will-change: auto;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(11, 16, 28, 0.92);
+}
+
+.credly-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 16px;
+  margin-bottom: 20px;
+}
+
+.credly-card-body {
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 100%;
+}
+
+.credly-embed-shell {
+  width: 158px;
+  height: 278px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: #ffffff;
+  color-scheme: light;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4px;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.7);
+}
+
+.credly-embed-shell iframe {
+  display: block;
+  width: 150px !important;
+  height: 270px !important;
+  border: 0 !important;
+  background: #ffffff;
+  color-scheme: light;
+}
+
 .certs-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  margin-top: 20px;
+  margin-top: 14px;
 }
 
 .cert-card {
   padding: 15px 16px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.028);
-  border: 1px solid var(--border-hairline);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 14px 32px -20px rgba(0, 0, 0, 0.75);
+  background: rgba(255, 255, 255, 0.022);
+  border: 1px solid rgba(255, 255, 255, 0.065);
   display: flex;
   align-items: flex-start;
+  justify-content: space-between;
   gap: 12px;
-  transition: border-color 0.25s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
 }
 
-.cert-card:hover {
-  border-color: var(--border-hover);
-  transform: perspective(700px) translateY(-4px) rotateX(3deg);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 22px 44px -18px rgba(0, 0, 0, 0.85), 0 0 24px -12px rgba(59, 130, 246, 0.28);
+.cert-card-link {
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.032);
+  border-color: var(--border-hairline);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.cert-card-link:hover {
+  border-color: rgba(59, 130, 246, 0.45);
+  background: rgba(59, 130, 246, 0.08);
+  box-shadow: 0 12px 32px -18px rgba(59, 130, 246, 0.45);
 }
 
 /* ── Contact ─────────────────────────────────────────────────── */
@@ -1513,7 +1571,8 @@ button {
 @media (max-width: 1024px) {
   .hero-grid,
   .project-featured-grid,
-  .contact-grid {
+  .contact-grid,
+  .credly-showcase-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1626,6 +1685,12 @@ button {
 
   .contact-socials-grid {
     grid-template-columns: 1fr;
+  }
+
+  .credly-card-body {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 
   .footer-inner {
