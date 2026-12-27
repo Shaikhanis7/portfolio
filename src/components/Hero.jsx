@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
@@ -13,6 +13,8 @@ import {
   Award,
   Sparkles,
   CheckCircle2,
+  Send,
+  Clock,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import SpotlightCard from "./SpotlightCard";
@@ -35,11 +37,111 @@ const SOCIAL_ICON_MAP = {
   gfg: Cpu,
 };
 
+const AI_PROMPTS = [
+  { label: "Why hire Anis?", query: "why hire" },
+  { label: "IntelliHire?", query: "intellihire" },
+  { label: "CCDP & CCDF?", query: "certifications" },
+  { label: "Tech Stack?", query: "stack" },
+];
+
+function getAgentReply(raw) {
+  const q = raw.toLowerCase();
+  if (q.includes("intelli") || q.includes("recruit") || q.includes("pipeline")) {
+    return "IntelliHire is Anis's flagship 6-pass Agentic AI recruitment engine built with React, FastAPI, PostgreSQL, Celery, Redis, AWS, Groq LLM & Gemini Embeddings — autonomously sourcing candidates and ranking shortlists via hybrid vector + LLM scoring.";
+  }
+  if (q.includes("mindful") || q.includes("mental") || q.includes("rag")) {
+    return "MindfulAI is a multimodal Agentic RAG mental wellness platform using LangGraph, ChromaDB, Groq LLM, DeepFace emotion detection, real-time crisis alerts, and 12-language IndicTrans2 support.";
+  }
+  if (q.includes("whisper") || q.includes("hindi") || q.includes("stt") || q.includes("nlp") || q.includes("hugging")) {
+    return "Anis fine-tuned OpenAI Whisper Medium on the AI4Bharat Kathbath Hindi corpus, achieving a 47.1% WER reduction (0.41 → 0.22) and 69.4% CER reduction. Open weights are published on HuggingFace (ShaikhAnis007).";
+  }
+  if (q.includes("cert") || q.includes("ccdp") || q.includes("ccdf") || q.includes("claude") || q.includes("credly")) {
+    return "Shaikh Anis holds BOTH Credly-verified Claude Certified Developer credentials: CCDP (Professional) & CCDF (Foundations), plus NPTEL Student Topper (SKCT), Google Data Analytics, Advanced React, and NPTEL Java.";
+  }
+  if (q.includes("tcs") || q.includes("genworx") || q.includes("exp") || q.includes("work") || q.includes("role")) {
+    return "Currently a System Engineer (Junior FDE) at Tata Consultancy Services (TCS) in Chennai. Previously an Agentic AI Full Stack Developer Trainee at Genworx.ai (Aug 2025 – Feb 2026), shipping 3+ full-stack & LangGraph RAG apps.";
+  }
+  if (q.includes("stack") || q.includes("skill") || q.includes("tech") || q.includes("lang")) {
+    return "Core stack: Python, TypeScript, Java, C++, React, Angular, FastAPI, Spring Boot, PostgreSQL, ChromaDB, Redis, LangGraph, LangChain, PyTorch, Whisper, Docker, Kubernetes, AWS & GCP.";
+  }
+  if (q.includes("contact") || q.includes("email") || q.includes("phone") || q.includes("reach") || q.includes("location")) {
+    return "Based in Chennai, India (IST). Reach Shaikh Anis directly at shaikhaniscoder07@gmail.com or +91 7548899769, or via LinkedIn (/in/shaikh-anis-s) and GitHub (@Shaikhanis7).";
+  }
+  return "Shaikh Anis is a TCS System Engineer (Junior FDE) & CCDP + CCDF Claude Certified developer in Chennai with 500+ DSA problems solved, 8.6 CGPA (SKCT), and production experience across Full Stack, LangGraph Agents, RAG & Whisper fine-tuning.";
+}
+
+function AnimatedMetric({ value }) {
+  const [display, setDisplay] = useState(value);
+
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const match = String(value).match(/^(\d+(?:\.\d+)?)(.*)$/);
+    if (reduced || !match) {
+      setDisplay(value);
+      return;
+    }
+
+    const target = parseFloat(match[1]);
+    const suffix = match[2] || "";
+    const decimals = match[1].includes(".") ? match[1].split(".")[1].length : 0;
+    const duration = 950;
+    const start = performance.now();
+    let raf = 0;
+
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const cur = (target * eased).toFixed(decimals);
+      setDisplay(`${cur}${suffix}`);
+      if (p < 1) raf = requestAnimationFrame(step);
+    };
+
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [value]);
+
+  return <>{display}</>;
+}
+
+function useChennaiTime() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const update = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: false,
+        }).format(new Date());
+        setTime(`${formatted} IST`);
+      } catch {
+        setTime("IST (UTC+5:30)");
+      }
+    };
+    update();
+    const id = setInterval(update, 1000);
+    return () => clearInterval(id);
+  }, []);
+  return time;
+}
+
 export default function Hero({ onCopy }) {
   const [roleIdx, setRoleIdx] = useState(0);
   const [activeTab, setActiveTab] = useState("profile");
   const [activeStage, setActiveStage] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
+
+  // Interactive Anis.AI terminal state
+  const [aiInput, setAiInput] = useState("");
+  const [aiQuery, setAiQuery] = useState("Why hire Shaikh Anis?");
+  const [aiFullReply, setAiFullReply] = useState(() => getAgentReply("why hire"));
+  const [aiStreamed, setAiStreamed] = useState(() => getAgentReply("why hire"));
+  const [isStreaming, setIsStreaming] = useState(false);
+  const streamTimerRef = useRef(null);
+
+  const chennaiTime = useChennaiTime();
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -55,6 +157,41 @@ export default function Hero({ onCopy }) {
     }, 2200);
     return () => clearInterval(id);
   }, [activeTab]);
+
+  useEffect(() => {
+    return () => {
+      if (streamTimerRef.current) clearInterval(streamTimerRef.current);
+    };
+  }, []);
+
+  const runAgentQuery = (label, queryText) => {
+    if (streamTimerRef.current) clearInterval(streamTimerRef.current);
+    const full = getAgentReply(queryText);
+    setAiQuery(label);
+    setAiFullReply(full);
+    setAiStreamed("");
+    setIsStreaming(true);
+
+    let i = 0;
+    streamTimerRef.current = setInterval(() => {
+      i += 4;
+      if (i >= full.length) {
+        setAiStreamed(full);
+        setIsStreaming(false);
+        clearInterval(streamTimerRef.current);
+      } else {
+        setAiStreamed(full.slice(0, i));
+      }
+    }, 16);
+  };
+
+  const handleAiSubmit = (e) => {
+    e.preventDefault();
+    const q = aiInput.trim();
+    if (!q) return;
+    setAiInput("");
+    runAgentQuery(q, q);
+  };
 
   const handleCopyEmail = () => {
     onCopy(PROFILE.email, "Email copied to clipboard");
@@ -85,7 +222,7 @@ export default function Hero({ onCopy }) {
 
             <h1 className="hero-title">
               Shaikh{" "}
-              <span className="gradient-text">Anis</span>
+              <span className="gradient-text gradient-text-kinetic">Anis</span>
               <span style={{ color: "var(--accent-blue)" }}>.</span>
             </h1>
 
@@ -117,7 +254,7 @@ export default function Hero({ onCopy }) {
               </span>
               <span className="hero-meta-item">
                 <Award size={14} color="#34d399" />
-                CCDP & CCDF Certified · NPTEL Topper
+                CCDP &amp; CCDF Certified · NPTEL Topper
               </span>
             </div>
 
@@ -171,7 +308,7 @@ export default function Hero({ onCopy }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
           >
-            <SpotlightCard className="console-card luminous" accent="rgba(34, 211, 238, 0.16)" tilt={5.5}>
+            <SpotlightCard className="console-card luminous" accent="rgba(34, 211, 238, 0.16)" tilt={5}>
               <div className="console-header">
                 <div className="console-dots" aria-hidden="true">
                   <span />
@@ -182,6 +319,7 @@ export default function Hero({ onCopy }) {
                 <div className="console-tabs" role="tablist" aria-label="Engineer console views">
                   {[
                     { id: "profile", label: "profile.ts" },
+                    { id: "ask", label: "ask.ai" },
                     { id: "pipeline", label: "agent.flow" },
                     { id: "benchmarks", label: "metrics" },
                   ].map((tab) => (
@@ -193,6 +331,19 @@ export default function Hero({ onCopy }) {
                       className={`console-tab ${activeTab === tab.id ? "active" : ""}`}
                       onClick={() => setActiveTab(tab.id)}
                     >
+                      {tab.id === "ask" && (
+                        <span
+                          style={{
+                            display: "inline-block",
+                            width: 5,
+                            height: 5,
+                            borderRadius: "50%",
+                            background: "#34d399",
+                            marginRight: 5,
+                            verticalAlign: "middle",
+                          }}
+                        />
+                      )}
                       {tab.label}
                     </button>
                   ))}
@@ -210,7 +361,7 @@ export default function Hero({ onCopy }) {
                       transition={{ duration: 0.2 }}
                       style={{ display: "flex", flexDirection: "column", gap: 18 }}
                     >
-                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10 }}>
                         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
                           <div
                             style={{
@@ -225,6 +376,7 @@ export default function Hero({ onCopy }) {
                               fontWeight: 700,
                               fontSize: 15,
                               color: "#fff",
+                              flexShrink: 0,
                             }}
                           >
                             SA
@@ -247,6 +399,7 @@ export default function Hero({ onCopy }) {
                             border: "1px solid rgba(16, 185, 129, 0.25)",
                             padding: "4px 9px",
                             borderRadius: 999,
+                            whiteSpace: "nowrap",
                           }}
                         >
                           CCDP · CCDF
@@ -277,16 +430,96 @@ export default function Hero({ onCopy }) {
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "space-between",
+                          flexWrap: "wrap",
+                          gap: 8,
                           fontFamily: "var(--font-mono)",
                           fontSize: 11,
                           color: "#64748b",
                         }}
                       >
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "#94a3b8" }}>
-                          <Sparkles size={12} color="#22d3ee" /> Press Ctrl+K for Command Menu
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab("ask")}
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 6,
+                            color: "#67e8f9",
+                            background: "none",
+                            border: "none",
+                            cursor: "pointer",
+                            fontFamily: "inherit",
+                            fontSize: "inherit",
+                            padding: 0,
+                          }}
+                        >
+                          <Sparkles size={12} color="#22d3ee" /> Try Ask.AI Terminal →
+                        </button>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: "#94a3b8" }}>
+                          <Clock size={11} color="#34d399" /> {chennaiTime || "IST"}
                         </span>
-                        <span>v2.0</span>
                       </div>
+                    </motion.div>
+                  )}
+
+                  {activeTab === "ask" && (
+                    <motion.div
+                      key="ask"
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.2 }}
+                      style={{ display: "flex", flexDirection: "column", gap: 12, height: "100%" }}
+                    >
+                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                        <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "#34d399" }}>
+                          ANIS.AI · INTERACTIVE PROFILE AGENT
+                        </span>
+                        <span style={{ fontFamily: "var(--font-mono)", fontSize: 10.5, color: "#64748b" }}>
+                          Instant Context
+                        </span>
+                      </div>
+
+                      <div className="ask-ai-chips">
+                        {AI_PROMPTS.map((p) => (
+                          <button
+                            key={p.label}
+                            type="button"
+                            className="ask-ai-chip"
+                            onClick={() => runAgentQuery(p.label, p.query)}
+                          >
+                            {p.label}
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="ask-ai-output">
+                        <div className="ask-ai-q">
+                          <span style={{ color: "#3b82f6" }}>&gt;</span> {aiQuery}
+                        </div>
+                        <div className="ask-ai-a">
+                          {aiStreamed}
+                          {isStreaming && <span className="ask-ai-cursor" aria-hidden="true" />}
+                        </div>
+                      </div>
+
+                      <form onSubmit={handleAiSubmit} className="ask-ai-form">
+                        <input
+                          type="text"
+                          className="ask-ai-input"
+                          value={aiInput}
+                          onChange={(e) => setAiInput(e.target.value)}
+                          placeholder="Ask about TCS, Whisper, RAG, stack..."
+                          aria-label="Ask Anis AI about Shaikh Anis"
+                        />
+                        <button
+                          type="submit"
+                          className="ask-ai-send"
+                          aria-label="Send question to Anis AI"
+                        >
+                          <Send size={13} />
+                        </button>
+                      </form>
                     </motion.div>
                   )}
 
@@ -467,7 +700,7 @@ export default function Hero({ onCopy }) {
           </motion.div>
         </div>
 
-        {/* High-signal metrics strip */}
+        {/* High-signal metrics strip with smooth count-up */}
         <motion.div
           className="mini-metrics-strip"
           initial={{ opacity: 0, y: 20 }}
@@ -475,8 +708,10 @@ export default function Hero({ onCopy }) {
           transition={{ duration: 0.65, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
         >
           {METRICS.map((item) => (
-            <SpotlightCard key={item.label} className="metric-tile" tilt={8.5}>
-              <div className="metric-value gradient-text">{item.value}</div>
+            <SpotlightCard key={item.label} className="metric-tile" tilt={8}>
+              <div className="metric-value gradient-text">
+                <AnimatedMetric value={item.value} />
+              </div>
               <div className="metric-label">{item.label}</div>
               <div className="metric-detail">{item.detail}</div>
             </SpotlightCard>

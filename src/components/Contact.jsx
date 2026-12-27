@@ -65,7 +65,7 @@ export default function Contact({ onCopy }) {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
+            viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.5 }}
           >
             <div className="eyebrow" style={{ marginBottom: 12 }}>
@@ -192,7 +192,7 @@ export default function Contact({ onCopy }) {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
+            viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.5, delay: 0.08 }}
           >
             <SpotlightCard accent="rgba(59, 130, 246, 0.18)" tilt={4.5}>

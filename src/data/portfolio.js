@@ -85,6 +85,12 @@ export const PROJECTS = [
       "Distributed async execution with Celery, Redis & PostgreSQL on AWS",
     ],
     pipeline: ["Query Parse", "Source Crawl", "Embed", "Vector Match", "LLM Score", "Ranked Brief"],
+    architecture: [
+      { layer: "INGESTION", stage: "JD & Query Synthesis", detail: "FastAPI parses role specs into structured search & scoring rubrics." },
+      { layer: "ASYNC QUEUE", stage: "Celery + Redis Sourcing", detail: "Distributed workers autonomously discover and normalize candidate profiles." },
+      { layer: "HYBRID RAG", stage: "Gemini Embeddings + Postgres", detail: "Combines semantic vector similarity with strict relational skill filters." },
+      { layer: "REASONING", stage: "Groq LLM Evaluation", detail: "Generates transparent fit scores and recruiter-ready ranked shortlists." },
+    ],
     stack: [
       "React",
       "FastAPI",
@@ -113,6 +119,12 @@ export const PROJECTS = [
       "Stateful LangGraph workflows with ChromaDB semantic memory",
       "Real-time crisis detection with automated emergency alerts",
       "Multimodal input: DeepFace emotion detection + 12-language voice/text",
+    ],
+    architecture: [
+      { layer: "MULTIMODAL", stage: "Voice, Text & DeepFace", detail: "Captures user message, facial emotion cues, and 12-language IndicTrans2 I/O." },
+      { layer: "ORCHESTRATION", stage: "LangGraph Agent Router", detail: "Routes between supportive RAG chat, mood logging, and crisis escalation." },
+      { layer: "MEMORY", stage: "ChromaDB Vector Store", detail: "Retrieves verified mental-wellness context and longitudinal session history." },
+      { layer: "SAFETY", stage: "Crisis Alert Guardrail", detail: "Detects high-risk signals in real time and triggers emergency outreach." },
     ],
     stack: [
       "LangGraph",
@@ -146,6 +158,12 @@ export const PROJECTS = [
     benchmarks: [
       { label: "Word Error Rate (WER)", before: "0.41", after: "0.22", delta: "-47.1%", pct: 53 },
       { label: "Character Error Rate (CER)", before: "Baseline", after: "Fine-tuned", delta: "-69.4%", pct: 31 },
+    ],
+    architecture: [
+      { layer: "DATASET", stage: "AI4Bharat Kathbath Hindi", detail: "Audio resampling (16kHz), log-Mel spectrogram extraction, and Devanagari normalization." },
+      { layer: "TRAINING", stage: "Whisper Medium Seq2Seq", detail: "Fine-tuned with PyTorch + HuggingFace Seq2SeqTrainer on GPU." },
+      { layer: "EVALUATION", stage: "WER & CER Benchmarks", detail: "Cut WER from 0.41 to 0.22 (-47.1%) and reduced CER by 69.4%." },
+      { layer: "DEPLOYMENT", stage: "HuggingFace Hub Weights", detail: "Published open checkpoint with reproducible Colab training notebook." },
     ],
     stack: [
       "Python",
@@ -183,6 +201,12 @@ export const PROJECTS = [
       "Stateless JWT authentication & granular RBAC with Spring Security",
       "Clean layered REST architecture with Spring Boot & JPA/Hibernate",
       "Responsive React client engineered for fast state transitions",
+    ],
+    architecture: [
+      { layer: "CLIENT", stage: "React SPA Interface", detail: "Role-aware dashboards for clients and freelancers with protected routes." },
+      { layer: "SECURITY", stage: "JWT + Spring Security RBAC", detail: "Stateless token validation and fine-grained endpoint authorization." },
+      { layer: "API LAYER", stage: "Spring Boot REST Controllers", detail: "Modular service-repository architecture handling bids, jobs, and profiles." },
+      { layer: "PERSISTENCE", stage: "JPA / Hibernate + MySQL", detail: "Normalized relational schema with transactional integrity." },
     ],
     stack: ["React", "Spring Boot", "MySQL", "JWT", "Spring Security", "JPA / Hibernate"],
     links: [

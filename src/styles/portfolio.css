@@ -192,6 +192,44 @@ button {
   background-clip: text;
 }
 
+.gradient-text-kinetic {
+  background: linear-gradient(110deg, #f8fafc 0%, #60a5fa 30%, #22d3ee 55%, #a78bfa 80%, #f8fafc 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientFlow 7s ease-in-out infinite;
+}
+
+@keyframes gradientFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.cursor-aura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  background: radial-gradient(
+    circle,
+    rgba(59, 130, 246, 0.11) 0%,
+    rgba(34, 211, 238, 0.05) 38%,
+    transparent 70%
+  );
+  will-change: transform;
+}
+
 /* ── Ambient Backdrop & Subtle Grain ─────────────────────────── */
 .ambient-grid {
   position: fixed;
@@ -587,13 +625,11 @@ button {
   pointer-events: auto;
   max-width: var(--container-max);
   margin: 8px auto 0;
-  background: rgba(7, 11, 20, 0.96);
-  backdrop-filter: blur(26px);
-  -webkit-backdrop-filter: blur(26px);
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: #070b14;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 18px;
   padding: 14px;
-  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.85);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.94);
   overflow: hidden;
 }
 
@@ -1533,6 +1569,7 @@ button {
   left: 50%;
   transform: translateX(-50%);
   z-index: 1200;
+  pointer-events: none;
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -1546,6 +1583,245 @@ button {
   font-weight: 500;
   white-space: nowrap;
   max-width: calc(100vw - 32px);
+}
+
+/* ── Ask.AI Interactive Terminal ─────────────────────────────── */
+.ask-ai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ask-ai-chip {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.ask-ai-chip:hover {
+  background: rgba(59, 130, 246, 0.22);
+  border-color: rgba(59, 130, 246, 0.55);
+  color: #f8fafc;
+}
+
+.ask-ai-output {
+  flex: 1;
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: rgba(4, 7, 13, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 126px;
+}
+
+.ask-ai-q {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+.ask-ai-a {
+  font-size: 13px;
+  line-height: 1.62;
+  color: #e2e8f0;
+}
+
+.ask-ai-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 13px;
+  background: #22d3ee;
+  margin-left: 3px;
+  vertical-align: -2px;
+  animation: cursorBlink 0.75s steps(1) infinite;
+}
+
+@keyframes cursorBlink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.ask-ai-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 5px 12px;
+  border-radius: 10px;
+  background: rgba(4, 7, 13, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ask-ai-form:focus-within {
+  border-color: rgba(59, 130, 246, 0.55);
+}
+
+.ask-ai-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.ask-ai-input::placeholder {
+  color: #64748b;
+}
+
+.ask-ai-send {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ── Experience Timeline Rail ────────────────────────────────── */
+.exp-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.exp-timeline-item {
+  display: flex;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.exp-timeline-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 26px;
+  width: 18px;
+  flex-shrink: 0;
+}
+
+.exp-timeline-node {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 2px solid #04060b;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+  flex-shrink: 0;
+}
+
+.exp-timeline-node.live {
+  background: #10b981;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25), 0 0 16px rgba(16, 185, 129, 0.7);
+}
+
+.exp-timeline-line {
+  width: 2px;
+  flex: 1;
+  margin-top: 8px;
+  margin-bottom: -28px;
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.55), rgba(59, 130, 246, 0.25));
+  border-radius: 2px;
+}
+
+/* ── Architecture Blueprint Modal ────────────────────────────── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1050;
+  background: rgba(2, 4, 10, 0.82);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 780px;
+  max-height: min(86vh, 760px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  background: #080d18;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 36px 96px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px 18px;
+  border-bottom: 1px solid var(--border-hairline);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.modal-body {
+  padding: 22px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border-hairline);
+  background: rgba(255, 255, 255, 0.015);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.arch-diagram {
+  padding: 18px;
+  border-radius: 16px;
+  background: rgba(4, 7, 13, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.arch-nodes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.arch-node-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arch-node {
+  flex: 1;
+  height: 100%;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+.arch-arrow {
+  display: none;
 }
 
 /* ── Responsive Breakpoints ──────────────────────────────────── */
@@ -1655,12 +1931,21 @@ button {
   .console-tabs {
     width: 100%;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .console-tab {
     text-align: center;
-    padding: 7px 6px;
+    padding: 7px 3px;
+    font-size: 10px;
+  }
+
+  .exp-timeline-rail {
+    display: none;
+  }
+
+  .arch-nodes {
+    grid-template-columns: 1fr;
   }
 
   .telemetry-kv {

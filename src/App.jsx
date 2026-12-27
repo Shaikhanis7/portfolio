@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import { CheckCircle2, ArrowUp } from "lucide-react";
 import NeuralCanvas from "./components/NeuralCanvas";
+import CursorAura from "./components/CursorAura";
 import Navbar from "./components/Navbar";
 import CommandPalette from "./components/CommandPalette";
 import Hero from "./components/Hero";
@@ -131,6 +132,7 @@ export default function App() {
       <ScrollProgressBar />
       <div className="ambient-grid" aria-hidden="true" />
       <div className="noise-overlay" aria-hidden="true" />
+      <CursorAura />
       <NeuralCanvas />
 
       <div className="app-shell">

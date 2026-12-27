@@ -21,16 +21,22 @@ export default function Experience() {
           </p>
         </div>
 
-        {/* Work Experience */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+        {/* Work Experience Timeline */}
+        <div className="exp-timeline">
         {EXPERIENCE.map((item, idx) => (
           <motion.div
             key={item.company}
+            className="exp-timeline-item"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
+            viewport={{ once: true, amount: "some" }}
             transition={{ duration: 0.5, delay: idx * 0.08 }}
           >
+            <div className="exp-timeline-rail" aria-hidden="true">
+              <span className={`exp-timeline-node ${item.current ? "live" : ""}`} />
+              {idx < EXPERIENCE.length - 1 && <span className="exp-timeline-line" />}
+            </div>
+            <div style={{ flex: 1, minWidth: 0 }}>
             <SpotlightCard
               accent={item.current ? "rgba(52, 211, 153, 0.16)" : "rgba(59, 130, 246, 0.16)"}
               tilt={3.2}
@@ -138,6 +144,7 @@ export default function Experience() {
                 </div>
               </div>
             </SpotlightCard>
+            </div>
           </motion.div>
         ))}
         </div>
@@ -149,7 +156,7 @@ export default function Experience() {
               key={edu.degree}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
+              viewport={{ once: true, amount: "some" }}
               transition={{ duration: 0.45, delay: idx * 0.08 }}
             >
               <SpotlightCard

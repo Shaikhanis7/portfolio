@@ -14,6 +14,16 @@ export default function Navbar({ activeSection, onOpenCommand }) {
   }, []);
 
   useEffect(() => {
+    const mq = window.matchMedia("(min-width: 769px)");
+    const onChange = (e) => {
+      if (e.matches) setMobileOpen(false);
+    };
+    if (mq.matches) setMobileOpen(false);
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
+  }, []);
+
+  useEffect(() => {
     if (!mobileOpen) return;
     const onKeyDown = (e) => {
       if (e.key === "Escape") setMobileOpen(false);
@@ -45,7 +55,7 @@ export default function Navbar({ activeSection, onOpenCommand }) {
           </span>
         </button>
 
-        <div className="nav-links" role="navigation">
+        <div className="nav-links">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (

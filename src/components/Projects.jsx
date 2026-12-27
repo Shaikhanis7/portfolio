@@ -8,8 +8,10 @@ import {
   ArrowUpRight,
   Check,
   Layers,
+  Cpu,
 } from "lucide-react";
 import SpotlightCard from "./SpotlightCard";
+import ProjectModal from "./ProjectModal";
 import { PROJECTS } from "../data/portfolio";
 
 const PROJECT_ICONS = {
@@ -23,6 +25,7 @@ const CATEGORIES = ["All", "Agentic AI", "ML / NLP", "Full Stack"];
 
 export default function Projects() {
   const [filter, setFilter] = useState("All");
+  const [selectedProject, setSelectedProject] = useState(null);
 
   const visibleProjects = useMemo(() => {
     if (filter === "All") return PROJECTS;
@@ -150,6 +153,14 @@ export default function Projects() {
                                 <ArrowUpRight size={14} />
                               </a>
                             ))}
+                            <button
+                              type="button"
+                              onClick={() => setSelectedProject(project)}
+                              className="project-link-btn btn-secondary"
+                            >
+                              <Cpu size={14} color={project.accent} />
+                              Architecture
+                            </button>
                           </div>
                         </div>
 
@@ -308,6 +319,14 @@ export default function Projects() {
                               <ArrowUpRight size={14} />
                             </a>
                           ))}
+                          <button
+                            type="button"
+                            onClick={() => setSelectedProject(project)}
+                            className="project-link-btn btn-secondary"
+                          >
+                            <Cpu size={14} color={project.accent} />
+                            Architecture
+                          </button>
                         </div>
                       </>
                     )}
@@ -318,6 +337,11 @@ export default function Projects() {
           })}
         </div>
       </div>
+
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
     </section>
   );
 }

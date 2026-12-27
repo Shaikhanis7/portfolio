@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import {
   Bot,
@@ -24,17 +24,43 @@ const SKILL_ICONS = {
 };
 
 export default function Skills() {
-  useEffect(() => {
-    const existing = document.querySelector('script[src*="cdn.credly.com/assets/utilities/embed.js"]');
-    if (existing) existing.remove();
+  const credlyRef = useRef(null);
 
-    const script = document.createElement("script");
-    script.src = "https://cdn.credly.com/assets/utilities/embed.js";
-    script.async = true;
-    document.body.appendChild(script);
+  useEffect(() => {
+    const container = credlyRef.current;
+    if (!container) return;
+
+    const labelIframes = () => {
+      const shells = container.querySelectorAll("[data-credly-title]");
+      shells.forEach((shell) => {
+        const iframe = shell.querySelector("iframe");
+        const label = shell.getAttribute("data-credly-title");
+        if (iframe && label) {
+          iframe.setAttribute("title", label);
+        }
+      });
+    };
+
+    const observer = new MutationObserver(labelIframes);
+    observer.observe(container, { childList: true, subtree: true });
+
+    const alreadyHydrated = container.querySelectorAll("iframe").length >= CREDLY_BADGES.length;
+    let script = null;
+    if (!alreadyHydrated) {
+      const existing = document.querySelector('script[src*="cdn.credly.com/assets/utilities/embed.js"]');
+      if (existing) existing.remove();
+      script = document.createElement("script");
+      script.src = "https://cdn.credly.com/assets/utilities/embed.js";
+      script.async = true;
+      script.onload = labelIframes;
+      document.body.appendChild(script);
+    } else {
+      labelIframes();
+    }
 
     return () => {
-      script.remove();
+      observer.disconnect();
+      script?.remove();
     };
   }, []);
 
@@ -63,7 +89,7 @@ export default function Skills() {
                 key={group.category}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
+                viewport={{ once: true, amount: "some" }}
                 transition={{ duration: 0.42, delay: idx * 0.05 }}
               >
                 <SpotlightCard accent={`${group.accent}22`} tilt={7.5} style={{ height: "100%" }}>
@@ -149,7 +175,7 @@ export default function Skills() {
             </span>
           </div>
 
-          <div className="credly-showcase-grid">
+          <div className="credly-showcase-grid" ref={credlyRef}>
             {CREDLY_BADGES.map((badge) => (
               <SpotlightCard
                 key={badge.id}
@@ -159,7 +185,10 @@ export default function Skills() {
                 style={{ height: "100%" }}
               >
                 <div className="credly-card-body">
-                  <div className="credly-embed-shell">
+                  <div
+                    className="credly-embed-shell"
+                    data-credly-title={`Credly Verified Badge: ${badge.title} (${badge.code})`}
+                  >
                     <div
                       data-iframe-width="150"
                       data-iframe-height="270"
